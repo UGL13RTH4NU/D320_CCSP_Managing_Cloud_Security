@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Cloud Security Threats Trainer | CCSP / D320</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23101822'/%3E%3Cpath%20d='M15%2039a9%209%200%200%201-1-18%2014%2014%200%200%201%2026-5%2012%2012%200%200%201%2010%2023H15z'%20fill='none'%20stroke='%23e7edf5'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3Cpath%20d='M32%2028l13%205v9c0%208-5%2013-13%2017-8-4-13-9-13-17v-9z'%20fill='%23101822'%20stroke='%2351b9e8'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3Cpath%20d='m26%2043%204%204%208-9'%20fill='none'%20stroke='%2351b9e8'%20stroke-width='3'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #eef3fa;
+      --paper: #fff;
+      --inset: #f5f8fd;
+      --ink: #152b48;
+      --muted: #516782;
+      --line: #d4deea;
+      --line-strong: #9dacca;
+      --accent: #1854b4;
+      --accent-strong: #12468f;
+      --accent-soft: #e7f0ff;
+      --button-ink: #fff;
+      --focus: #266bda;
+      --good: #166045;
+      --good-line: #69b59b;
+      --good-bg: #e9f7f0;
+      --bad: #9d2b43;
+      --bad-line: #d799a5;
+      --bad-bg: #fff0f3;
+      --shadow: 0 3px 12px #1f3d6510;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101a29;
+      --paper: #182539;
+      --inset: #131f30;
+      --ink: #ecf3ff;
+      --muted: #a9bed8;
+      --line: #354963;
+      --line-strong: #67809f;
+      --accent: #9bc8ff;
+      --accent-strong: #a8d2ff;
+      --accent-soft: #233e61;
+      --button-ink: #0e2240;
+      --focus: #8fc0ff;
+      --good: #94e6c4;
+      --good-line: #488a75;
+      --good-bg: #183a35;
+      --bad: #ffacbe;
+      --bad-line: #9e5b6e;
+      --bad-bg: #412938;
+      --shadow: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-size: .938rem; line-height: 1.45; }
+    h1, h2, h3, p { margin: 0; }
+    button, select, input { font: inherit; }
+    button, select, summary { cursor: pointer; }
+    button:disabled { opacity: .58; cursor: default; }
+    button, a, select, input, summary { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .shell { width: min(100% - 3rem, 94rem); margin-inline: auto; }
+    .masthead {
+      position: relative;
+      overflow: hidden;
+      color: #f5f8ff;
+      background: linear-gradient(109deg, #101c33 17%, #15294b 66%, #193961);
+      border-bottom: 3px solid #4b9ee9;
+    }
+    .masthead::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 46%;
+      pointer-events: none;
+      background-image: radial-gradient(#9fc9ff42 1px, transparent 1.2px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(90deg, transparent, #000a);
+    }
+    .masthead-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.25rem 1.35rem;
+    }
+    .brand { display: flex; align-items: center; gap: .9rem; min-width: 0; }
+    .brand-mark {
+      flex: none;
+      width: 3.35rem;
+      height: 3.35rem;
+      border: 1px solid #74a7e47a;
+      border-radius: .9rem;
+      background: #101822;
+    }
+    .program, .label, .section-label, .row-code, .version {
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .program { color: #a5d0ff; letter-spacing: .095em; text-transform: uppercase; }
+    h1 { font-size: clamp(1.45rem, 2.45vw, 2.35rem); line-height: 1.12; letter-spacing: -.037em; margin-block: .17rem .32rem; }
+    .subtitle { color: #d0ddf0; font-size: .88rem; }
+    .masthead-meta { display: grid; justify-items: end; gap: .6rem; white-space: nowrap; }
+    .version { color: #d0ddf0; }
+    .button {
+      display: inline-flex;
+      min-height: 2.4rem;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      padding: .4rem .72rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 650;
+      font-size: .82rem;
+      line-height: 1.2;
+    }
+    .button:hover:not(:disabled) { background: var(--inset); border-color: var(--line-strong); }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: var(--button-ink); }
+    .button.primary:hover:not(:disabled) { border-color: var(--accent-strong); background: var(--accent-strong); }
+    .button.theme { background: #182c4b; color: #f5f8ff; border-color: #6082ae; }
+    .button.theme:hover { background: #284a75; border-color: #a5d0ff; }
+    .button.theme:focus-visible { outline-color: #c3e0ff; }
+    main { padding-top: 1.15rem; }
+    .toolbar, .panel {
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(13rem, 1.08fr) minmax(17rem, 1.15fr) minmax(11rem, .9fr) auto;
+      align-items: end;
+      gap: .85rem;
+      padding: .85rem 1rem;
+      margin-bottom: .9rem;
+    }
+    .label, .section-label {
+      color: var(--muted);
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+    .label { display: block; margin-bottom: .35rem; }
+    select {
+      width: 100%;
+      min-height: 2.45rem;
+      padding: .38rem 2rem .38rem .65rem;
+      appearance: none;
+      color: var(--ink);
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      font-size: .875rem;
+      font-weight: 650;
+    }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: .85rem;
+      top: .9rem;
+      width: .45rem;
+      height: .45rem;
+      border: solid var(--muted);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    legend { padding: 0; }
+    .directions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .15rem;
+      padding: .15rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: var(--inset);
+    }
+    .directions label { position: relative; display: block; min-width: 0; cursor: pointer; }
+    .directions input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+    .directions span {
+      display: grid;
+      place-items: center;
+      min-height: 2.02rem;
+      padding: .24rem .35rem;
+      text-align: center;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: .36rem;
+      font-size: .82rem;
+      font-weight: 650;
+    }
+    .directions input:checked + span { background: var(--paper); border-color: var(--line); color: var(--accent); }
+    .directions input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: -1px; }
+    .score { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+    .score p { font-weight: 700; font-size: .9rem; color: var(--accent); }
+    .score small { color: var(--muted); font-size: .75rem; }
+    .toolbar.scenario-toolbar { grid-template-columns: minmax(13rem, 1fr) minmax(11rem, 1fr) auto; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13.5rem, 16rem); align-items: start; gap: .9rem; }
+    .layout.without-reference { grid-template-columns: minmax(0, 1fr); }
+    .matching { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14.85rem, 31%); align-items: start; gap: .9rem; min-width: 0; }
+    .panel-head { padding: .9rem 1rem; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { font-size: 1.12rem; letter-spacing: -.02em; }
+    .panel-head p { font-size: .82rem; color: var(--muted); margin-top: .23rem; }
+    .board-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .36rem; }
+    .column-labels, .match-row { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: .75rem; align-items: center; }
+    .column-labels { padding: .52rem 1rem; background: var(--inset); border-bottom: 1px solid var(--line); }
+    .match-row { padding: .42rem 1rem; border-bottom: 1px solid var(--line); }
+    .match-row:last-child { border-bottom: 0; }
+    .prompt { display: flex; align-items: baseline; gap: .48rem; min-width: 0; font-size: .86rem; overflow-wrap: anywhere; }
+    .row-code {
+      flex: none;
+      min-width: 1.65rem;
+      padding: .15rem .28rem;
+      border: 1px solid var(--line);
+      border-radius: .3rem;
+      background: var(--inset);
+      color: var(--accent);
+      text-align: center;
+    }
+    .slot {
+      width: 100%;
+      min-height: 2.7rem;
+      border: 1px dashed var(--line-strong);
+      border-radius: .5rem;
+      background: var(--inset);
+      color: var(--muted);
+      padding: .4rem .55rem;
+      text-align: left;
+      line-height: 1.31;
+      font-size: .82rem;
+      overflow-wrap: anywhere;
+    }
+    .slot[draggable="true"] { border-style: solid; color: var(--ink); cursor: grab; user-select: none; }
+    .slot:hover, .slot.over {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .matching.has-selection .slot { border-color: var(--accent); }
+    .slot-text { display: block; pointer-events: none; }
+    .mark { display: block; margin-top: .15rem; font-size: .72rem; font-weight: 750; pointer-events: none; }
+    .slot.correct, .choice.correct { border-color: var(--good-line); background: var(--good-bg); color: var(--good); }
+    .slot.incorrect, .choice.incorrect { border-color: var(--bad-line); background: var(--bad-bg); color: var(--bad); }
+    .slot.over { outline: 2px solid var(--focus); outline-offset: 1px; }
+    .board-end { padding: .55rem 1rem; border-top: 1px solid var(--line); }
+    .board-end p { font-size: .78rem; color: var(--muted); }
+    .tray { position: sticky; top: .65rem; }
+    .tray .panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .55rem; padding: .7rem .8rem; }
+    .tray-title { display: flex; flex: 1 1 auto; justify-content: space-between; gap: .5rem; align-items: center; }
+    .tray-title h2 { font-size: 1.02rem; }
+    .tray .button { min-height: 2rem; margin-left: auto; }
+    .tray-count {
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      border-radius: 99px;
+      padding: .16rem .43rem;
+      white-space: nowrap;
+    }
+    .tray-list {
+      display: grid;
+      align-content: start;
+      gap: .36rem;
+      max-height: calc(100vh - 7rem);
+      max-height: max(5rem, calc(100dvh - 7rem));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: .55rem;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: .45rem minmax(0, 1fr);
+      align-items: center;
+      gap: .43rem;
+      width: 100%;
+      min-height: 2.62rem;
+      border: 1px solid var(--line);
+      border-radius: .44rem;
+      background: var(--inset);
+      color: var(--ink);
+      cursor: grab;
+      padding: .38rem .46rem;
+      font-size: .82rem;
+      text-align: left;
+      line-height: 1.32;
+      overflow-wrap: anywhere;
+      user-select: none;
+    }
+    .card::before {
+      content: "";
+      width: .42rem;
+      height: .8rem;
+      background: radial-gradient(circle, var(--line-strong) 1px, transparent 1.15px) 0 0 / 4px 4px;
+    }
+    .card:hover, .card[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .card[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+    .empty-tray { color: var(--muted); font-size: .82rem; padding: .6rem .25rem; }
+    .reference .panel-head { padding: .75rem .8rem; }
+    .reference .panel-head h2 { font-size: 1.02rem; }
+    details + details { border-top: 1px solid var(--line); }
+    summary { padding: .66rem .8rem; font-weight: 650; font-size: .85rem; border-radius: .3rem; }
+    summary:hover { background: var(--inset); }
+    .ref-body { padding: 0 .8rem .75rem; font-size: .8rem; color: var(--muted); }
+    .ref-body p + p, .ref-body p + ul { margin-top: .55rem; }
+    .ref-body ul { padding-left: 1.15rem; margin: 0; }
+    .ref-body li + li { margin-top: .3rem; }
+    .ref-body dl { margin: 0; }
+    .ref-body dt { font-weight: 700; color: var(--ink); }
+    .ref-body dd { margin: .14rem 0 .57rem; }
+    .ref-body dd:last-child { margin-bottom: 0; }
+    .scenario-card { padding: clamp(.9rem, 2vw, 1.45rem); }
+    .scenario-card h2 { font-size: clamp(1.05rem, 1.8vw, 1.35rem); margin-block: .35rem .9rem; line-height: 1.38; }
+    .scenario-card h2:focus { outline: none; }
+    .scenario-card .section-label { color: var(--accent); }
+    .choices { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+    .choice {
+      width: 100%;
+      min-height: 2.65rem;
+      padding: .45rem .65rem;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      background: var(--inset);
+      color: var(--ink);
+      text-align: left;
+    }
+    .choice:hover { border-color: var(--accent); }
+    .feedback { margin-top: .65rem; border: 1px solid var(--line); border-radius: .5rem; padding: .65rem .75rem; }
+    .feedback.correct { background: var(--good-bg); color: var(--good); border-color: var(--good-line); }
+    .feedback.incorrect { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line); }
+    .scenario-actions { justify-content: space-between; margin-top: .9rem; }
+    .trainer-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .35rem .65rem;
+      padding-block: 1.1rem;
+      margin-top: .5rem;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 75rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .reference { width: 100%; }
+    }
+    @media (max-width: 58rem) {
+      .toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .toolbar.scenario-toolbar { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; }
+      .toolbar > .button { justify-self: end; }
+    }
+    @media (max-width: 43rem) {
+      .shell { width: calc(100% - 1.25rem); }
+      .masthead-inner { flex-wrap: wrap; gap: .65rem; padding-block: .85rem; }
+      .brand-mark { width: 2.5rem; height: 2.5rem; }
+      .brand { gap: .62rem; }
+      .masthead-meta { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+      .toolbar { padding: .65rem; gap: .6rem; }
+      .toolbar > .mode-field, .toolbar > fieldset { grid-column: 1 / -1; }
+      .toolbar.scenario-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .matching { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+      .board-head { align-items: flex-start; flex-direction: column; gap: .5rem; }
+      .panel-head, .match-row { padding-inline: .65rem; }
+      .column-labels { padding-inline: .65rem; }
+      .column-labels, .match-row { gap: .5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+      .prompt { flex-direction: column; gap: .15rem; }
+      .slot { min-height: 2.8rem; }
+      .tray { top: auto; bottom: 0; align-self: end; z-index: 2; box-shadow: 0 -4px 14px #101c3321; }
+      .tray .panel-head { padding: .38rem .55rem; }
+      .tray-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 8rem; max-height: min(23dvh, 8rem); }
+      .card { min-height: 2.75rem; }
+      .match-row, .slot { scroll-margin-bottom: 13rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand">
+        <img class="brand-mark" id="brand-mark" alt="" width="54" height="54">
+        <div>
+          <p class="program">ISC2 CCSP / WGU D320</p>
+          <h1>Cloud Security Threats Trainer</h1>
+          <p class="subtitle">CSA cloud threats and OWASP web application risks</p>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <button class="button theme" id="theme" type="button"></button>
+        <p class="version">v1.0 · Created <time datetime="2026-12-01">Dec 1, 2026</time></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="toolbar" id="toolbar">
+      <div class="mode-field">
+        <label class="label" for="quiz">Quiz mode</label>
+        <div class="select-wrap">
+          <select id="quiz">
+            <option value="egregious">CSA Egregious Eleven (2019)</option>
+            <option value="owasp">OWASP Top 10 (2025)</option>
+            <option value="csa2026">CSA Cloud Threats (2026)</option>
+            <option value="scenarios">Scenario Practice</option>
+          </select>
+        </div>
+      </div>
+      <fieldset id="direction-control">
+        <legend class="label">Match direction</legend>
+        <div class="directions">
+          <label><input type="radio" name="direction" value="forward" checked><span>Term → Definition</span></label>
+          <label><input type="radio" name="direction" value="reverse"><span>Definition → Term</span></label>
+        </div>
+      </fieldset>
+      <div class="score" role="status" aria-atomic="true">
+        <span class="label" id="score-label">Board status</span>
+        <p id="score"></p>
+        <small id="score-detail"></small>
+      </div>
+      <button class="button" id="reference-toggle" type="button" aria-controls="reference" aria-expanded="true">Hide reference</button>
+    </div>
+
+    <div class="layout" id="layout">
+      <section class="matching" id="matching" aria-labelledby="board-title">
+        <div class="panel">
+          <div class="panel-head board-head">
+            <div>
+              <h2 id="board-title">Match the definitions</h2>
+              <p id="board-instruction"></p>
+            </div>
+            <div class="actions">
+              <button class="button" id="reset" type="button">Reset board</button>
+              <button class="button primary" id="grade" type="button">Grade board</button>
+            </div>
+          </div>
+          <div class="column-labels" aria-hidden="true">
+            <span class="section-label" id="prompt-heading">Threat or risk</span>
+            <span class="section-label" id="answer-heading">Your match</span>
+          </div>
+          <div id="rows"></div>
+          <div class="board-end">
+            <p>Click a placed card to return it to the bank. Drag it onto another row to move it.</p>
+          </div>
+        </div>
+
+        <aside class="panel tray" id="tray-panel" aria-labelledby="tray-title">
+          <div class="panel-head">
+            <div class="tray-title">
+              <h2 id="tray-title">Definition bank</h2>
+              <span class="tray-count" id="tray-count"></span>
+            </div>
+            <button class="button" id="shuffle" type="button">Shuffle bank</button>
+          </div>
+          <div class="tray-list" id="tray-list"></div>
+        </aside>
+      </section>
+
+      <section class="panel scenario-card" id="scenario" aria-labelledby="scenario-title" hidden>
+        <p class="section-label" id="scenario-topic"></p>
+        <h2 id="scenario-title" tabindex="-1"></h2>
+        <ol class="choices" id="choices"></ol>
+        <p class="feedback" id="feedback" role="status" hidden></p>
+        <div class="actions scenario-actions">
+          <button class="button" id="restart-cycle" type="button">Restart cycle</button>
+          <button class="button primary" id="next-question" type="button" disabled>Next question</button>
+        </div>
+      </section>
+
+      <aside class="panel reference" id="reference" aria-labelledby="reference-title">
+        <div class="panel-head">
+          <h2 id="reference-title">Reference</h2>
+          <p>Open a section when you want a hint or a review.</p>
+        </div>
+        <details id="glossary-section">
+          <summary id="glossary-title">Current list</summary>
+          <div class="ref-body" id="glossary"></div>
+        </details>
+        <details>
+          <summary>Common mix-ups</summary>
+          <div class="ref-body">
+            <dl>
+              <dt>Authentication and authorization</dt>
+              <dd>Authentication establishes who or what is acting. Authorization governs what that identity may do. For a signed-in user who can access another customer's record, check authorization.</dd>
+              <dt>Identity controls and account takeover</dt>
+              <dd>Weak identity, credential, or key controls increase the risk. Account hijacking describes the resulting takeover of an existing account.</dd>
+              <dt>Management layer and service boundary</dt>
+              <dd>For Weak Control Plane, ask whether administrators can enforce and verify data policies. For Metastructure and Applistructure Failures, locate the failure at the provider's exposed management boundary or in the applications built above it.</dd>
+              <dt>Configuration, software design, and exposure</dt>
+              <dd>Ask what the evidence shows. An unsafe deployed setting points to configuration. A missing control in the blueprint points to design. Unintentionally making sensitive data available points to accidental disclosure.</dd>
+              <dt>OWASP supply chain and integrity</dt>
+              <dd>For A03, trace the weakness upstream through dependencies, build systems, or distribution. For A08, look for a missing trust check on the specific code or data the application accepts.</dd>
+              <dt>AI as a tool or target</dt>
+              <dd>Ask what AI is doing in the event. AI-generated impersonation targets people. Manipulation of a deployed assistant targets the AI system and its connected services.</dd>
+            </dl>
+          </div>
+        </details>
+        <details>
+          <summary>Edition changes</summary>
+          <div class="ref-body">
+            <p><strong>CSA 2019 and 2026.</strong> The 2026 report compares its rankings with the 2024 survey. Both the 2019 and 2026 lists include configuration and change control, and interfaces and APIs. The lists' identity and strategy categories overlap, with a stronger 2026 focus on machine identities and governance.</p>
+            <p>The 2019 Data Breaches category covers unauthorized access or disclosure from multiple causes. The 2026 category focuses on unintended exposure. CSA uses <em>Accidental Cloud Data Disclosure</em> in the ranked survey and <em>Accidental Cloud Data Exposure</em> in the chapter heading.</p>
+            <p><strong>OWASP 2025.</strong> Server-Side Request Forgery (SSRF), A10 in 2021, is included in A01 in 2025. A03 broadens the earlier Vulnerable and Outdated Components category. A10 now covers mishandling of exceptional conditions.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Sources and exam coverage</summary>
+          <div class="ref-body">
+            <ul>
+              <li>CSA Egregious Eleven, executive summary and issues 1–11 (pp. 6–40 of the supplied April 2020 revision of the 2019 report). <a href="https://cloudsecurityalliance.org/artifacts/top-threats-to-cloud-computing-egregious-eleven" target="_blank" rel="noopener noreferrer">CSA report</a></li>
+              <li>CSA 2026, survey ranking and issues 1–11 (pp. 8–84 of the supplied report). <a href="https://cloudsecurityalliance.org/artifacts/top-threats-to-cloud-computing-2026" target="_blank" rel="noopener noreferrer">CSA report</a></li>
+              <li>OWASP Top 10:2025, categories A01–A10 and the edition-change notes. The supplied OWASP document uses this edition. <a href="https://top10.owasp.org/2025/" target="_blank" rel="noopener noreferrer">OWASP release</a></li>
+            </ul>
+            <p><strong>CCSP outline effective Aug 1, 2026.</strong> The closest objectives are 3.1 (management plane), 3.3 (cloud threats), 4.1 (OWASP awareness), 4.3 (secure software development lifecycle), 4.5 (APIs and supply chain), 4.7 (identity and access management), and 5.3 (change management). CSA's AI topics add context for 1.6 (AI/ML) and 2.9 (AI/ML data protection). <a href="https://www.isc2.org/certifications/ccsp/ccsp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 outline</a></p>
+            <p><strong>WGU D320.</strong> These drills support cloud data protection through identity and access management, cloud application security, and cloud operations as described in the course catalog. Lesson-level requirements and assessment coverage are unverified. <a href="https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-january-2026.pdf#page=279" target="_blank" rel="noopener noreferrer">WGU catalog</a></p>
+            <p>Definitions are study paraphrases. Scenario questions are original and scores reflect practice in this trainer.</p>
+          </div>
+        </details>
+      </aside>
+    </div>
+    <p class="sr-only" id="announcement" role="status" aria-atomic="true"></p>
+    <noscript><p>Enable JavaScript in your browser to use the trainer.</p></noscript>
+  </main>
+
+  <footer class="shell trainer-footer">
+    <a href="../index.html">CCSP / D320 Study Home</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/UGL13RTH4NU/D320_CCSP_Managing_Cloud_Security" target="_blank" rel="noopener noreferrer">Project Repository on GitHub</a>
+  </footer>
+
+  <script>
+    "use strict";
+    // Study banks are listed in the publishers' ranked order.
+    const banks = {
+      egregious: [
+        ["breaches", "Data Breaches", "Someone without permission views, obtains, uses, or releases confidential information."],
+        ["config", "Misconfiguration and Inadequate Change Control", "Unsafe cloud settings are introduced or persist when resource changes lack effective review and safeguards."],
+        ["architecture", "Lack of Cloud Security Architecture and Strategy", "Cloud adoption proceeds without a security design suited to the service model or a plan for shared responsibilities."],
+        ["iam", "Insufficient Identity, Credential, Access and Key Management", "Weak lifecycle controls leave identities, permissions, secrets, or cryptographic keys poorly protected."],
+        ["hijacking", "Account Hijacking", "An attacker takes over an existing sensitive account or cloud subscription and uses its privileges."],
+        ["insider", "Insider Threat", "A person with current or prior trusted access causes harm through deliberate action or negligence."],
+        ["api", "Insecure Interfaces and APIs", "Exposed service endpoints or consoles lack safeguards for requests, access, or activity monitoring."],
+        ["control", "Weak Control Plane", "Operators cannot reliably manage or verify the policies and logic that govern data flows and protection."],
+        ["layers", "Metastructure and Applistructure Failures", "Security breaks at the provider's exposed management boundary or in cloud applications built above it."],
+        ["visibility", "Limited Cloud Usage Visibility", "Teams struggle to discover unsanctioned services or detect misuse of approved cloud applications."],
+        ["abuse", "Abuse and Nefarious Use of Cloud Services", "Cloud resources are used for illicit activity such as hosting malicious content or unauthorized cryptomining."],
+      ],
+      owasp: [
+        ["access", "Broken Access Control", "Users can act outside their intended permissions."],
+        ["config", "Security Misconfiguration", "Unsafe application or platform settings leave defaults, features, or services unnecessarily exposed."],
+        ["supply", "Software Supply Chain Failures", "Weaknesses in dependencies, build systems, or distribution put downstream software at risk."],
+        ["crypto", "Cryptographic Failures", "Missing or weak encryption, hashing, or key protection puts sensitive data at risk."],
+        ["injection", "Injection", "An interpreter treats untrusted input as part of a command, query, or executable content."],
+        ["design", "Insecure Design", "The application's blueprint omits or misdefines safeguards needed to prevent foreseeable misuse."],
+        ["auth", "Authentication Failures", "Weak sign-in, account recovery, or session handling undermines verification of a user's identity."],
+        ["integrity", "Software or Data Integrity Failures", "An application accepts code, updates, or data without verifying that they can be trusted."],
+        ["logging", "Security Logging and Alerting Failures", "Missing event records or ineffective alerts prevent teams from detecting and responding to suspicious activity."],
+        ["exceptions", "Mishandling of Exceptional Conditions", "Errors or unexpected states leave the application behaving unsafely, such as allowing a blocked operation to proceed."],
+      ],
+      csa2026: [
+        ["iam", "Inadequate Identity and Access Management", "Weak governance of human and machine identities leaves excessive privileges, poorly managed credentials, or unsafe federated trust."],
+        ["ai-enhanced", "AI-Enhanced Attacks", "Adversaries use models to make attacks faster, more convincing, or easier to scale."],
+        ["third-party", "Insecure Third-Party Resources", "Weaknesses in outside services, packages, build infrastructure, or models expose organizations that depend on them."],
+        ["api", "Insecure Interfaces and APIs", "The endpoints and consoles used to interact with cloud services lack controls for authentication, authorization, or abuse detection."],
+        ["config", "Misconfiguration and Inadequate Change Control", "Unsafe infrastructure or AI settings reach production or drift from the baseline when changes lack effective oversight."],
+        ["ai-target", "AI System Compromise", "A deployed model, its data, or its connected tools are manipulated, stolen, degraded, or used outside intended controls."],
+        ["apt", "Advanced Persistent Threats", "A capable adversary pursues a specific target over time, maintaining access to support a strategic objective."],
+        ["governance", "Lacking Cloud Security Strategy and Governance", "Cloud adoption outpaces program-level security direction, accountability, and oversight of risks and controls."],
+        ["development", "Insecure Software Development", "Weak coding, secret handling, or development practices allow flaws to reach cloud workloads and delivery pipelines."],
+        ["disclosure", "Accidental Cloud Data Disclosure", "Sensitive information becomes available to unintended parties through a mistake such as unsafe sharing or use of unapproved services."],
+        ["vulnerabilities", "System Vulnerabilities", "Exploitable weaknesses in the cloud stack, such as an unpatched platform flaw, put data or services at risk."],
+      ],
+    };
+    const labels = {
+      egregious: "CSA Egregious Eleven (2019)",
+      owasp: "OWASP Top 10 (2025)",
+      csa2026: "CSA Cloud Threats (2026)",
+    };
+    const lists = Object.fromEntries(Object.entries(banks).map(([mode, entries]) => [
+      mode,
+      entries.map(([id, name, definition], index) => {
+        const ordinal = String(index + 1).padStart(2, "0");
+        return { id, name, definition, code: mode === "owasp" ? "A" + ordinal : ordinal };
+      }),
+    ]));
+
+    // The first choice is the answer key. Presentation order is shuffled.
+    const questions = [
+      ["egregious",
+        "A review confirms that an outsider gained control of an existing cloud administrator account. Which category describes the confirmed event?",
+        [["hijacking", "The outsider took control of an existing privileged account."],
+         ["iam", "This would fit a finding about how accounts, privileges, credentials, or keys were managed."],
+         ["insider", "This would fit harm arising from someone's current or former trusted relationship with the organization."],
+         ["breaches", "This would fit confirmed unauthorized viewing, acquisition, use, or release of confidential information."]]],
+      ["egregious",
+        "Security staff know who owns each approved cloud service, but they cannot discover unapproved file-sharing services or tell how employees use approved services. Which threat explains this evidence gap?",
+        [["visibility", "Both discovering unsanctioned use and observing activity on approved services are visibility problems."],
+         ["insider", "This would fit evidence of harm from someone's current or prior trusted access."],
+         ["control", "This would fit inadequate authority or verification over the policies and logic that govern the data infrastructure."],
+         ["architecture", "This would fit cloud adoption without an appropriate architecture or security strategy."]]],
+      ["egregious",
+        "Cloud architects can inventory their services, but they cannot reliably enforce or verify data-routing and replication policies in their cloud environment. Which category fits the limitation?",
+        [["control", "Enforcement and verification of policies governing data flows are control-plane functions."],
+         ["visibility", "This would fit difficulty discovering services or observing how approved cloud applications are used."],
+         ["layers", "This would fit a failure at the provider's exposed service boundary or in a cloud application built above it."],
+         ["hijacking", "This would fit loss of control over an existing account to an attacker."]]],
+      ["egregious",
+        "A team migrates an application by copying its existing environment. It has yet to design cloud-native safeguards or establish which controls the team and provider operate. Which issue is the primary gap?",
+        [["architecture", "The migration lacks a security design for the cloud service model and an understanding of shared responsibilities."],
+         ["config", "This would fit a specific insecure setting or a failure to review and control a configuration change."],
+         ["api", "This would fit weak protections on a console or programmatic endpoint."],
+         ["visibility", "This would fit missing information about what services people use and how they use them."]]],
+      ["owasp",
+        "A customer signs in successfully. A review finds the application allows that customer to view another customer's invoice. Which OWASP category best describes the missing check?",
+        [["access", "The application needs a server-side authorization check for invoice ownership."],
+         ["auth", "This would fit a failure to establish identity or protect the sign-in session."],
+         ["crypto", "This would fit data exposure that stems from weak or missing cryptographic safeguards."],
+         ["integrity", "This would fit trusting an update, software artifact, or data whose authenticity or integrity was unverified."]]],
+      ["owasp",
+        "An audited build and release process provides signed updates. A review finds the application installer accepts and installs an update even when its signature is invalid. Which OWASP category describes the installer finding?",
+        [["integrity", "The installer fails to verify the trustworthiness of the specific artifact it accepts."],
+         ["supply", "This would fit a weakness in an upstream dependency, the build process, or the distribution system."],
+         ["logging", "This would fit missing security records or ineffective alerting about suspicious activity."],
+         ["injection", "This would fit an interpreter treating untrusted input as executable instructions."]]],
+      ["owasp",
+        "An application enforces approvals during normal operations. When the policy service times out, its error handler automatically permits the sensitive action. Which 2025 category describes the specific failure?",
+        [["exceptions", "The unexpected timeout triggers unsafe fallback behavior. The application fails open."],
+         ["access", "This would fit missing or incorrect authorization rules during normal execution."],
+         ["config", "This would fit a risky setting or default in the deployed environment."],
+         ["logging", "This would fit a failure to record or alert on relevant security events."]]],
+      ["owasp",
+        "A payment system faithfully implements its specification. The specification lets a single employee create a new payee and approve payment, although policy requires independent review. Which category best describes the root cause?",
+        [["design", "The system design omitted separation of duties. Correct implementation alone cannot supply the missing safeguard."],
+         ["access", "This would fit a specified approval boundary that the application's permission checks fail to enforce."],
+         ["config", "This would fit deployment settings that leave an existing control off or exposed."],
+         ["auth", "This would fit weak identity proof or session management."]]],
+      ["csa2026",
+        "A fraud group sends AI-generated voice messages impersonating a finance executive. The target is the employee who receives the call. Which CSA issue best describes AI's role?",
+        [["ai-enhanced", "The group uses AI to make the impersonation more convincing. The employee is the target."],
+         ["ai-target", "This would fit an adversary targeting the behavior, data, or connected tools of a deployed AI system."],
+         ["apt", "This would fit evidence of a targeted campaign maintaining access for a strategic objective over time."],
+         ["iam", "This would fit a weakness in how the target organization manages credentials, permissions, or trust."]]],
+      ["csa2026",
+        "An internal AI assistant produces unauthorized recommendations after someone manipulates the information it consumes. The investigation focuses on protecting the assistant's behavior. Which CSA issue fits?",
+        [["ai-target", "The deployed assistant and the information it relies on are the targets of manipulation."],
+         ["ai-enhanced", "This would fit an actor using AI to improve an attack on a separate target."],
+         ["third-party", "This would fit evidence that the initiating weakness came from an external dependency or service."],
+         ["disclosure", "This would fit unintended exposure of sensitive information to an unauthorized party."]]],
+      ["csa2026",
+        "A cloud team verifies the integrity of its own code and build platform. An investigation locates the originating failure in a managed external service trusted by its applications. Which CSA category describes the source of risk?",
+        [["third-party", "The weakness originated in a dependency operated outside the organization."],
+         ["development", "This would fit unsafe implementation or delivery practices inside the development lifecycle."],
+         ["api", "This would fit a specific weakness in an interface's request handling, access enforcement, or monitoring."],
+         ["governance", "This would fit inadequate program-wide security strategy, ownership, or oversight."]]],
+      ["csa2026",
+        "A staff member unintentionally shares a private export with an unapproved AI service. The review is classifying what happened to the records. Which category fits?",
+        [["disclosure", "Sensitive records became available to a service outside their intended audience through an accidental action."],
+         ["ai-target", "This would fit an attack against the model, data, or tools of a deployed AI system."],
+         ["config", "This would fit an unsafe setting or a gap in the review of a configuration change."],
+         ["iam", "This would fit a problem with identity lifecycle, privilege, credential protection, or federated trust."]]],
+    ];
+
+    const byId = id => document.getElementById(id);
+    const board = byId("matching");
+    const rows = byId("rows");
+    const tray = byId("tray-list");
+    const quiz = byId("quiz");
+    const choices = byId("choices");
+    const glossary = byId("glossary");
+    const boards = new Map();
+    const rememberedDirections = new Map();
+    const score = byId("score");
+    const scoreDetail = byId("score-detail");
+
+    let direction = "forward";
+    let selected = null;
+    let dragged = null;
+    let hoveredSlot = null;
+    let cycle = null;
+
+    function shuffled(items) {
+      const result = [...items];
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    function element(tag, className = "", content = "") {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = content;
+      return node;
+    }
+
+    function announce(message) {
+      byId("announcement").textContent = message;
+    }
+
+    function boardState() {
+      const key = quiz.value + "/" + direction;
+      if (!boards.has(key)) {
+        const ids = lists[quiz.value].map(item => item.id);
+        boards.set(key, {
+          rows: direction === "forward" ? ids : shuffled(ids),
+          bank: shuffled(ids),
+          placements: new Map(),
+          marks: new Map(),
+          graded: false,
+          dirty: false,
+        });
+      }
+      return boards.get(key);
+    }
+
+    function activeItem(id) {
+      return lists[quiz.value].find(item => item.id === id);
+    }
+
+    function nameWithCode(item) {
+      return item.code + " " + item.name;
+    }
+
+    function promptText(item) {
+      return direction === "forward" ? nameWithCode(item) : item.definition;
+    }
+
+    function answerText(item) {
+      return direction === "forward" ? item.definition : nameWithCode(item);
+    }
+
+    function renderBoard() {
+      const state = boardState();
+      const forward = direction === "forward";
+      byId("board-title").textContent = forward ? "Match the definitions" : "Match the terms";
+      byId("board-instruction").textContent = forward
+        ? "Drag a definition to its term, or select a card and then its row."
+        : "Drag a term to its definition, or select a card and then its row.";
+      byId("prompt-heading").textContent = forward ? "Threat or risk" : "Definition";
+      byId("answer-heading").textContent = forward ? "Your definition" : "Your term";
+      byId("tray-title").textContent = forward ? "Definition bank" : "Term bank";
+      rows.replaceChildren(...state.rows.map(id => {
+        const item = activeItem(id);
+        const row = element("div", "match-row");
+        const prompt = element("div", "prompt");
+        if (forward) {
+          prompt.append(element("span", "row-code", item.code), element("strong", "", item.name));
+        } else {
+          prompt.textContent = item.definition;
+        }
+        const slot = element("button", "slot");
+        slot.type = "button";
+        slot.dataset.target = id;
+        row.append(prompt, slot);
+        return row;
+      }));
+      renderPlacement();
+    }
+
+    function renderPlacement() {
+      const state = boardState();
+      const empty = direction === "forward" ? "Drop or select a definition" : "Drop or select a term";
+      for (const slot of rows.querySelectorAll(".slot")) {
+        const target = slot.dataset.target;
+        const placed = state.placements.get(target);
+        const mark = state.marks.get(target);
+        const answer = placed ? answerText(activeItem(placed)) : empty;
+        slot.className = "slot" + (mark ? " " + mark : "");
+        slot.draggable = Boolean(placed);
+        slot.replaceChildren(element("span", "slot-text", answer));
+        if (mark) slot.append(element("span", "mark", mark === "correct" ? "Correct" : "Try again"));
+        const action = placed ? "Activate to return card, or place a selected card here." : empty + ".";
+        const status = mark ? " " + slot.lastChild.textContent + "." : "";
+        slot.setAttribute("aria-label", promptText(activeItem(target)) + ". " +
+          (placed ? answer + " " : "") + status + " " + action);
+      }
+      renderTray();
+      renderBoardScore();
+    }
+
+    function renderTray() {
+      const state = boardState();
+      const inUse = new Set(state.placements.values());
+      const available = state.bank.filter(id => !inUse.has(id));
+      const scroll = tray.scrollTop;
+      tray.replaceChildren(...available.map(id => {
+        const card = element("button", "card", answerText(activeItem(id)));
+        card.type = "button";
+        card.draggable = true;
+        card.dataset.card = id;
+        return card;
+      }));
+      if (available.length === 0) tray.append(element("p", "empty-tray", "All cards are on the board."));
+      tray.scrollTop = scroll;
+      byId("tray-count").textContent = available.length + " left";
+      byId("shuffle").disabled = available.length < 2;
+      renderSelection();
+    }
+
+    function renderSelection() {
+      board.classList.toggle("has-selection", selected !== null);
+      for (const card of tray.querySelectorAll(".card")) {
+        card.setAttribute("aria-pressed", String(card.dataset.card === selected));
+      }
+    }
+
+    function renderBoardScore() {
+      const state = boardState();
+      const placed = state.placements.size;
+      const total = state.rows.length;
+      const correct = [...state.marks.values()].filter(mark => mark === "correct").length;
+      byId("score-label").textContent = "Board status";
+      score.textContent = state.graded && !state.dirty
+        ? correct + " of " + total + " correct"
+        : placed + " of " + total + " placed";
+      scoreDetail.textContent = state.dirty ? "Board changed. Re-score to check." :
+        (total - placed) + " unplaced";
+      byId("grade").textContent = state.graded ? "Re-score board" : "Grade board";
+    }
+
+    function placeCard(id, target, origin) {
+      const state = boardState();
+      if (target === origin || !state.rows.includes(target)) return;
+      if (origin) {
+        if (state.placements.get(origin) !== id) return;
+        state.placements.delete(origin);
+        state.marks.delete(origin);
+      } else if (!state.bank.includes(id) || [...state.placements.values()].includes(id)) {
+        return;
+      }
+      const replaced = state.placements.has(target);
+      state.placements.set(target, id);
+      state.marks.delete(target);
+      state.dirty = state.graded;
+      selected = null;
+      renderPlacement();
+      announce(replaced ? "Card placed. The previous card returned to the bank." : "Card placed.");
+    }
+
+    function returnCard(target) {
+      const state = boardState();
+      if (!state.placements.delete(target)) return;
+      state.marks.delete(target);
+      state.dirty = state.graded;
+      renderPlacement();
+      announce("Card returned to the bank.");
+    }
+
+    function setDragHighlight(slot) {
+      if (hoveredSlot === slot) return;
+      hoveredSlot?.classList.remove("over");
+      hoveredSlot = slot;
+      hoveredSlot?.classList.add("over");
+    }
+
+    function finishDrag() {
+      dragged = null;
+      setDragHighlight(null);
+    }
+
+    tray.addEventListener("click", event => {
+      const card = event.target.closest("[data-card]");
+      if (!card) return;
+      selected = selected === card.dataset.card ? null : card.dataset.card;
+      renderSelection();
+      announce(selected ? "Card selected. Choose a row." : "Selection cleared.");
+      if (selected && event.detail === 0) {
+        const target = rows.querySelector('.slot[draggable="false"]') || rows.querySelector(".slot");
+        target.focus();
+      }
+    });
+
+    rows.addEventListener("click", event => {
+      const slot = event.target.closest(".slot");
+      if (!slot) return;
+      if (selected) placeCard(selected, slot.dataset.target);
+      else if (slot.draggable) returnCard(slot.dataset.target);
+      else announce("Select a card from the bank first.");
+    });
+
+    board.addEventListener("dragstart", event => {
+      const card = event.target.closest("[data-card]");
+      const slot = event.target.closest(".slot");
+      const id = card?.dataset.card || (slot && boardState().placements.get(slot.dataset.target));
+      if (!id) return;
+      selected = null;
+      renderSelection();
+      dragged = { id, origin: slot?.dataset.target };
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", "Study card");
+    });
+
+    rows.addEventListener("dragover", event => {
+      const slot = event.target.closest(".slot");
+      if (!dragged || !slot || dragged.origin === slot.dataset.target) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+      setDragHighlight(slot);
+    });
+
+    rows.addEventListener("dragleave", event => {
+      if (hoveredSlot && !hoveredSlot.contains(event.relatedTarget)) setDragHighlight(null);
+    });
+
+    rows.addEventListener("drop", event => {
+      const slot = event.target.closest(".slot");
+      if (!dragged || !slot) return;
+      event.preventDefault();
+      placeCard(dragged.id, slot.dataset.target, dragged.origin);
+      finishDrag();
+    });
+
+    byId("tray-panel").addEventListener("dragover", event => {
+      if (!dragged?.origin) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+    });
+
+    byId("tray-panel").addEventListener("drop", event => {
+      if (!dragged?.origin) return;
+      event.preventDefault();
+      returnCard(dragged.origin);
+      finishDrag();
+    });
+
+    document.addEventListener("dragend", finishDrag);
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || selected === null) return;
+      selected = null;
+      renderSelection();
+      announce("Selection cleared.");
+    });
+
+    byId("grade").addEventListener("click", () => {
+      const state = boardState();
+      state.marks = new Map([...state.placements].map(([target, id]) => [
+        target, target === id ? "correct" : "incorrect",
+      ]));
+      state.graded = true;
+      state.dirty = false;
+      renderPlacement();
+    });
+
+    byId("reset").addEventListener("click", () => {
+      const state = boardState();
+      state.placements.clear();
+      state.marks.clear();
+      state.graded = false;
+      state.dirty = false;
+      selected = null;
+      renderPlacement();
+      announce("Board reset. All cards returned to the bank.");
+    });
+
+    byId("shuffle").addEventListener("click", () => {
+      const state = boardState();
+      const inUse = new Set(state.placements.values());
+      const available = state.bank.filter(id => !inUse.has(id));
+      const order = shuffled(available);
+      if (order.every((id, i) => id === available[i])) order.push(order.shift());
+      state.bank = state.bank.map(id => inUse.has(id) ? id : order.shift());
+      selected = null;
+      tray.scrollTop = 0;
+      renderTray();
+      announce("Available cards shuffled.");
+    });
+
+    function startCycle(lastQuestion) {
+      const order = shuffled(questions);
+      if (order[0] === lastQuestion) order.push(order.shift());
+      cycle = { order, index: 0 };
+      prepareQuestion();
+    }
+
+    function prepareQuestion() {
+      const [topic, prompt, answers] = cycle.order[cycle.index];
+      cycle.current = { topic, prompt, answers: shuffled(answers), correct: answers[0][0], selected: null };
+    }
+
+    function showQuestion(focusTitle = false) {
+      const question = cycle.current;
+      const title = byId("scenario-title");
+      byId("scenario-topic").textContent = labels[question.topic];
+      title.textContent = question.prompt;
+      choices.replaceChildren(...question.answers.map(([id]) => {
+        const entry = element("li");
+        const item = lists[question.topic].find(candidate => candidate.id === id);
+        const button = element("button", "choice", nameWithCode(item));
+        button.type = "button";
+        button.dataset.choice = id;
+        entry.append(button);
+        return entry;
+      }));
+      renderQuestionFeedback();
+      if (focusTitle) title.focus();
+    }
+
+    function renderQuestionFeedback() {
+      const question = cycle.current;
+      const answered = question.selected !== null;
+      const correct = question.selected === question.correct;
+      for (const button of choices.querySelectorAll(".choice")) {
+        const chosen = button.dataset.choice === question.selected;
+        button.setAttribute("aria-pressed", String(chosen));
+        button.classList.toggle("correct", chosen && correct);
+        button.classList.toggle("incorrect", chosen && !correct);
+      }
+      const feedback = byId("feedback");
+      feedback.hidden = !answered;
+      if (answered) {
+        const [, reason] = question.answers.find(([id]) => id === question.selected);
+        feedback.className = "feedback " + (correct ? "correct" : "incorrect");
+        const lead = element("strong", "", correct ? "Correct. " : "Try again. ");
+        feedback.replaceChildren(lead, reason);
+      } else {
+        feedback.replaceChildren();
+      }
+      const last = cycle.index + 1 === questions.length;
+      const next = byId("next-question");
+      next.disabled = !answered;
+      next.textContent = last ? "Start next cycle" : "Next question";
+      byId("score-label").textContent = "Scenario coverage";
+      score.textContent = "Question " + (cycle.index + 1) + " of " + questions.length;
+      scoreDetail.textContent = last && answered ? "Cycle complete" : answered ?
+        "You can revise your answer" : "Choose an answer to see feedback";
+    }
+
+    choices.addEventListener("click", event => {
+      const button = event.target.closest(".choice");
+      if (!button) return;
+      cycle.current.selected = button.dataset.choice;
+      renderQuestionFeedback();
+    });
+
+    byId("restart-cycle").addEventListener("click", () => {
+      startCycle(cycle.order[cycle.index]);
+      showQuestion(true);
+    });
+
+    byId("next-question").addEventListener("click", () => {
+      if (cycle.current.selected === null) return;
+      if (cycle.index + 1 === questions.length) startCycle(cycle.order[cycle.index]);
+      else {
+        cycle.index++;
+        prepareQuestion();
+      }
+      showQuestion(true);
+    });
+
+    function renderGlossary(scenarioMode) {
+      const topic = quiz.value;
+      byId("glossary-section").hidden = scenarioMode;
+      if (scenarioMode) return;
+      byId("glossary-title").textContent = labels[topic] + " glossary";
+      const entries = element("dl");
+      for (const item of lists[topic]) {
+        entries.append(element("dt", "", nameWithCode(item)), element("dd", "", item.definition));
+      }
+      glossary.replaceChildren(entries);
+    }
+
+    function openMode() {
+      const scenarioMode = quiz.value === "scenarios";
+      selected = null;
+      finishDrag();
+      board.hidden = scenarioMode;
+      byId("scenario").hidden = !scenarioMode;
+      byId("direction-control").hidden = scenarioMode;
+      byId("toolbar").classList.toggle("scenario-toolbar", scenarioMode);
+      for (const section of byId("reference").querySelectorAll("details")) section.open = false;
+      renderGlossary(scenarioMode);
+      if (scenarioMode) {
+        if (!cycle) startCycle();
+        showQuestion();
+      } else {
+        direction = rememberedDirections.get(quiz.value) || "forward";
+        byId("direction-control").querySelector('[value="' + direction + '"]').checked = true;
+        renderBoard();
+      }
+    }
+
+    quiz.addEventListener("change", openMode);
+    byId("direction-control").addEventListener("change", event => {
+      direction = event.target.value;
+      rememberedDirections.set(quiz.value, direction);
+      selected = null;
+      finishDrag();
+      renderBoard();
+    });
+
+    byId("reference-toggle").addEventListener("click", () => {
+      const reference = byId("reference");
+      reference.hidden = !reference.hidden;
+      const visible = !reference.hidden;
+      const button = byId("reference-toggle");
+      button.textContent = visible ? "Hide reference" : "Show reference";
+      button.setAttribute("aria-expanded", String(visible));
+      byId("layout").classList.toggle("without-reference", !visible);
+    });
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      byId("theme").textContent = theme === "dark" ? "Use light mode" : "Use dark mode";
+    }
+
+    let savedTheme;
+    try {
+      savedTheme = localStorage.getItem("d320-cloud-security-threats-theme");
+    } catch {
+      // A browser can disable storage for local files.
+    }
+    applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    byId("theme").addEventListener("click", () => {
+      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(theme);
+      try {
+        localStorage.setItem("d320-cloud-security-threats-theme", theme);
+      } catch {
+        // The theme still applies for the current page.
+      }
+    });
+
+    byId("brand-mark").src = document.querySelector('link[rel="icon"]').href;
+    openMode();
+  </script>
+</body>
+</html>
