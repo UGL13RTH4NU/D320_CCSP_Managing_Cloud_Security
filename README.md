@@ -1,4 +1,4 @@
-#D320 / CCSP – Managing Cloud Security
+# D320 / CCSP – Managing Cloud Security
 
 Study resources for WGU D320 Managing Cloud Security and the ISC2 Certified Cloud Security Professional (CCSP) exam.
 
