@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Interactive study trainers for ISC2 CCSP and WGU D320 Managing Cloud Security.">
+  <title>CCSP / D320 Study Home — Cloud Security Trainers</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23101822'/%3E%3Cpath%20d='M15%2039a9%209%200%200%201-1-18%2014%2014%200%200%201%2026-5%2012%2012%200%200%201%2010%2023H15z'%20fill='none'%20stroke='%23e7edf5'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3Cpath%20d='M32%2028l13%205v9c0%208-5%2013-13%2017-8-4-13-9-13-17v-9z'%20fill='%23101822'%20stroke='%2351b9e8'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3Cpath%20d='m26%2043%204%204%208-9'%20fill='none'%20stroke='%2351b9e8'%20stroke-width='3'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef3fa;
+      --surface: #fff;
+      --surface-2: #f5f8fd;
+      --ink: #152b48;
+      --subtle: #516782;
+      --border: #d4deea;
+      --accent: #1854b4;
+      --accent-2: #12468f;
+      --accent-bg: #e7f0ff;
+      --focus: #266bda;
+      --shadow: 0 14px 32px rgba(21,45,81,.07);
+      --header: #101c33;
+      --header-2: #193961;
+      --header-text: #f5f8ff;
+      --header-muted: #d0ddf0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101a29;
+      --surface: #182539;
+      --surface-2: #131f30;
+      --ink: #ecf3ff;
+      --subtle: #a9bed8;
+      --border: #354963;
+      --accent: #9bc8ff;
+      --accent-2: #b3d8ff;
+      --accent-bg: #233e61;
+      --focus: #8fc0ff;
+      --shadow: 0 12px 30px rgba(0,0,0,.16);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 1rem; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .skip { position: absolute; top: -5rem; left: 1rem; z-index: 10; background: white; padding: .65rem 1rem; border-radius: .5rem; }
+    .skip:focus { top: .5rem; }
+    .wrap { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
+    .header { color: var(--header-text); background: linear-gradient(110deg, var(--header) 12%, #15294b 64%, var(--header-2)); border-bottom: 3px solid #4b9ee9; position: relative; overflow: hidden; }
+    .header::before { content: ""; pointer-events: none; position: absolute; inset: 0 0 0 44%; background: radial-gradient(circle, #9fc9ff26 1px, transparent 1.5px); background-size: 22px 22px; mask-image: linear-gradient(90deg, transparent, #000); }
+    .header-inner { position: relative; padding-block: 2.05rem 2.4rem; }
+    .topline { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.3rem; }
+    .brand { display: inline-flex; gap: .8rem; align-items: center; min-width: 0; }
+    .mark { width: 3.35rem; height: 3.35rem; flex: 0 0 auto; border: 1px solid #74a7e47a; border-radius: .9rem; background: #101822; padding: .2rem; }
+    .brand-name { color: #d9e9ff; font-weight: 750; font-size: 1rem; letter-spacing: -.012em; }
+    .brand-caption { color: #a5d0ff; font-size: .77rem; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; }
+    .theme-toggle { appearance: none; border: 1px solid #799fc36e; background: #172c49; color: #eaf3ff; cursor: pointer; padding: .6rem .85rem; border-radius: .55rem; font: inherit; font-size: .85rem; font-weight: 650; white-space: nowrap; }
+    .theme-toggle:hover { background: #25456e; }
+    .eyebrow, .kicker, .version, .stat-label { font-family: "Cascadia Mono", Consolas, monospace; font-size: .76rem; font-weight: 700; letter-spacing: .035em; }
+    .eyebrow { color: #9fd0ff; text-transform: uppercase; letter-spacing: .14em; margin: 0 0 .55rem; }
+    h1 { margin: 0; max-width: 52rem; font-size: clamp(2.05rem, 4.6vw, 3.6rem); line-height: 1.12; letter-spacing: -.045em; }
+    .intro { color: var(--header-muted); max-width: 42rem; margin: 1rem 0 0; font-size: clamp(.97rem, 1.5vw, 1.11rem); }
+    main { padding-block: 2.4rem 3.1rem; }
+    .section-top { display: flex; justify-content: space-between; align-items: flex-end; gap: .8rem; margin-bottom: 1.1rem; }
+    .kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .10em; margin: 0 0 .2rem; }
+    h2 { font-size: clamp(1.4rem, 2.5vw, 1.75rem); margin: 0; letter-spacing: -.025em; }
+    .count { color: var(--subtle); font-size: .82rem; white-space: nowrap; padding-bottom: .25rem; }
+    .card { display: block; position: relative; overflow: hidden; isolation: isolate; padding: clamp(1.25rem, 3vw, 2.05rem); border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow); color: inherit; text-decoration: none; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+    .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: .32rem; background: linear-gradient(180deg, #4b9ee9, #1854b4); }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 18px 35px rgba(21,45,81,.12); }
+    .card-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+    .type { display: inline-flex; align-items: center; gap: .45rem; background: var(--accent-bg); color: var(--accent-2); border-radius: 100px; padding: .3rem .7rem; font-size: .75rem; font-weight: 750; }
+    .type-dot { width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent); }
+    .arrow { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: .65rem; background: var(--accent-bg); color: var(--accent); font-size: 1.45rem; line-height: 1; }
+    h3 { font-size: clamp(1.4rem, 2.8vw, 1.95rem); margin: 1.2rem 0 .4rem; letter-spacing: -.03em; }
+    .card-desc { color: var(--subtle); margin: 0; max-width: 60rem; }
+    .features { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1.3rem 0 0; list-style: none; }
+    .features li { padding: .36rem .66rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: .5rem; font-size: .78rem; font-weight: 650; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .open-text { color: var(--accent); font-weight: 800; }
+    .version { color: var(--subtle); font-weight: 500; font-size: .73rem; white-space: nowrap; }
+    .smallnote { color: var(--subtle); margin: 1rem 0 0; font-size: .83rem; }
+    .below { margin-top: 2.4rem; padding: 1.25rem 1.4rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--surface-2); }
+    .below h2 { font-size: 1rem; letter-spacing: 0; }
+    .below p { color: var(--subtle); font-size: .9rem; margin: .35rem 0 0; }
+    .footer { border-top: 1px solid var(--border); background: var(--surface); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-block: 1.15rem; font-size: .81rem; }
+    .footer-inner p { margin: 0; color: var(--subtle); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.3rem; }
+    .footer-links a { font-weight: 650; }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 1.5rem, 75rem); }
+      .topline { margin-bottom: 1.9rem; }
+      .header-inner { padding-block: 1.2rem 1.8rem; }
+      .brand-name { font-size: .86rem; }
+      .brand-caption { font-size: .68rem; }
+      .mark { width: 2.85rem; height: 2.85rem; }
+      .theme-toggle { padding: .5rem .6rem; }
+      .section-top { align-items: center; }
+      .count { font-size: .73rem; }
+      .card-bottom { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to trainers</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <div class="topline">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Cloud and security shield" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 39a9 9 0 0 1-1-18 14 14 0 0 1 26-5 12 12 0 0 1 10 23H15z" fill="none" stroke="#e7edf5" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M32 28l13 5v9c0 8-5 13-13 17-8-4-13-9-13-17v-9z" fill="#101822" stroke="#51b9e8" stroke-width="3" stroke-linejoin="round"/>
+            <path d="m26 43 4 4 8-9" fill="none" stroke="#51b9e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="brand-caption">ISC2 CCSP · WGU D320</div>
+            <div class="brand-name">Managing Cloud Security</div>
+          </div>
+        </div>
+        <button class="theme-toggle" type="button" id="theme" aria-label="Toggle light and dark appearance">Dark mode</button>
+      </div>
+      <p class="eyebrow">Interactive study library</p>
+      <h1>Cloud security, one trainer at a time.</h1>
+      <p class="intro">Practice the concepts, classifications, and security decisions behind the ISC2 CCSP certification and WGU D320 Managing Cloud Security course.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="section-top">
+      <div>
+        <p class="kicker">Practice</p>
+        <h2>Available trainers</h2>
+      </div>
+      <div class="count">1 trainer</div>
+    </div>
+
+    <!-- Add one <a class="card"> block here for each new trainer. Keep the path relative to this root index.html. -->
+    <a class="card" href="Trainers/cloud-security-threats.html" aria-label="Open Cloud Security Threats Trainer">
+      <div class="card-head">
+        <span class="type"><span class="type-dot" aria-hidden="true"></span>Threats &amp; application risk</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </div>
+      <h3>Cloud Security Threats Trainer</h3>
+      <p class="card-desc">Recognize cloud security threats and OWASP application risks. Match threat names with definitions, reverse the matching direction, and work through scenario-based questions.</p>
+      <ul class="features" aria-label="Study modes">
+        <li>CSA Egregious Eleven (2019)</li>
+        <li>CSA Cloud Threats (2026)</li>
+        <li>OWASP Top 10 (2025)</li>
+        <li>Scenario practice</li>
+      </ul>
+      <div class="card-bottom">
+        <span class="open-text">Open trainer <span aria-hidden="true">→</span></span>
+        <span class="version">Trainer v1.0 · Dec 1, 2026</span>
+      </div>
+    </a>
+
+    <p class="smallnote">The entire trainer card is clickable. Trainers open in the same tab, and each trainer has a link back to this study home page.</p>
+
+    <aside class="below" aria-label="About this library">
+      <h2>Built for review and repetition</h2>
+      <p>These browser-based trainers are independent study aids, not official ISC2 or WGU exam materials. More trainers can be added to this page as the study library grows.</p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>CCSP / D320 Study Home · v1.0 · Created <time datetime="2026-12-01">Dec 1, 2026</time></p>
+      <div class="footer-links">
+        <a href="https://github.com/UGL13RTH4NU/D320_CCSP_Managing_Cloud_Security" target="_blank" rel="noopener noreferrer">Project repository on GitHub ↗</a>
+        <a href="https://github.com/UGL13RTH4NU/D320_CCSP_Managing_Cloud_Security/blob/main/Trainers/cloud-security-threats.html" target="_blank" rel="noopener noreferrer">Trainer source ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const button = document.getElementById('theme');
+      const key = 'd320-study-home-theme';
+      let saved = null;
+      try { saved = localStorage.getItem(key); } catch { /* storage can be unavailable for local files */ }
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      function render() {
+        document.documentElement.dataset.theme = theme;
+        button.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+        button.setAttribute('aria-label', 'Use ' + (theme === 'dark' ? 'light' : 'dark') + ' appearance');
+      }
+      button.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        render();
+        try { localStorage.setItem(key, theme); } catch { /* theme still works without storage */ }
+      });
+      render();
+    }());
+  </script>
+</body>
+</html>
