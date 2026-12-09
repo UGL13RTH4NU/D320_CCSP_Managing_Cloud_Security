@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>CCSP / D320 · Authoritative Sources Trainer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23101822'/%3E%3Cpath%20d='M15%2039a9%209%200%200%201-1-18%2014%2014%200%200%201%2026-5%2012%2012%200%200%201%2010%2023H15z'%20fill='none'%20stroke='%23e7edf5'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3Cpath%20d='M32%2028l13%205v9c0%208-5%2013-13%2017-8-4-13-9-13-17v-9z'%20fill='%23101822'%20stroke='%2351b9e8'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3Cpath%20d='m26%2043%204%204%208-9'%20fill='none'%20stroke='%2351b9e8'%20stroke-width='3'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --paper: #fff;
+      --wash: #f7f8fc;
+      --ink: #17213a;
+      --muted: #535e77;
+      --line: #dce1ec;
+      --slot: #8895af;
+      --accent: #4939bc;
+      --accent-hover: #392ba1;
+      --accent-wash: #ede9ff;
+      --accent-ink: #38279b;
+      --on-accent: #fff;
+      --good: #0d6649;
+      --good-bg: #e8f6ee;
+      --bad: #9e303f;
+      --bad-bg: #fff0f1;
+      --shadow: 0 8px 26px rgba(28, 32, 72, .06);
+      --dock-height: 0px;
+      font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #141724;
+      --paper: #1d2232;
+      --wash: #22283b;
+      --ink: #f1f2fb;
+      --muted: #b0b9cf;
+      --line: #3b445c;
+      --slot: #7885a4;
+      --accent: #b9aaff;
+      --accent-hover: #cec2ff;
+      --accent-wash: #352855;
+      --accent-ink: #d5caff;
+      --on-accent: #1d1238;
+      --good: #91e8bf;
+      --good-bg: #18372f;
+      --bad: #ffb2bf;
+      --bad-bg: #42252f;
+      --shadow: 0 8px 26px rgba(0, 0, 0, .18);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--ink); overflow-wrap: anywhere; }
+    button, select, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .52; }
+    a { color: var(--accent-ink); text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .wrap { width: min(1440px, calc(100% - 64px)); margin-inline: auto; }
+    .sitebar { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .sitebar .wrap { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .identity { display: flex; align-items: center; gap: 11px; font-size: .91rem; font-weight: 700; }
+    .identity img { width: 34px; height: 34px; border-radius: 8px; }
+    .site-options { display: flex; align-items: center; gap: 16px; }
+    .version { color: var(--muted); font-size: .78rem; }
+    .hero { padding: 34px 0 23px; }
+    .hero h1 { font-size: clamp(2rem, 4.1vw, 3.2rem); line-height: 1.08; letter-spacing: -.045em; }
+    .hero p { color: var(--muted); margin-top: 10px; max-width: 63ch; }
+    .button {
+      padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--paper); color: var(--ink); font-size: .84rem; font-weight: 650; min-height: 37px;
+    }
+    .button:not(:disabled):hover { background: var(--wash); border-color: var(--slot); }
+    .button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .button.quiet { background: transparent; border-color: transparent; color: var(--muted); }
+    .config {
+      display: grid; grid-template-columns: minmax(230px, 1fr) 1.65fr auto; gap: 18px;
+      align-items: end; padding: 14px 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper);
+    }
+    .field-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: .78rem; font-weight: 700; }
+    select, input[type="search"] { width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--paper); color: var(--ink); }
+    select { font-weight: 650; }
+    .direction { display: inline-flex; background: var(--wash); border: 1px solid var(--line); padding: 3px; border-radius: 9px; }
+    .direction button { padding: 5px 10px; min-height: 32px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-size: .84rem; font-weight: 650; }
+    .direction button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent-wash); }
+    .roundbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0 12px; }
+    .round-progress { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
+    .round-progress strong { font-size: .9rem; color: var(--ink); }
+    progress { appearance: none; width: 88px; height: 6px; border: 0; border-radius: 10px; overflow: hidden; background: var(--line); }
+    progress::-webkit-progress-bar { background: var(--line); }
+    progress::-webkit-progress-value { background: var(--accent); border-radius: 10px; }
+    progress::-moz-progress-bar { background: var(--accent); border-radius: 10px; }
+    .round-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.69fr) minmax(248px, .95fr) minmax(205px, .70fr); gap: 15px; align-items: start; }
+    .workspace.no-reference { grid-template-columns: minmax(0, 1.65fr) minmax(248px, 1fr); }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); min-width: 0; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; padding: 16px 16px 13px; }
+    .panel h2 { font-size: 1.12rem; letter-spacing: -.018em; }
+    .panel-desc { margin-top: 3px; color: var(--muted); font-size: .83rem; }
+    .board-title .primary { flex-shrink: 0; }
+    .score-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 31px; padding: 3px 12px 3px 16px; background: var(--wash); border-block: 1px solid var(--line); }
+    #score { color: var(--muted); font-size: .80rem; }
+    #score[data-complete="true"] { color: var(--good); font-weight: 700; }
+    .rows { display: grid; gap: 8px; padding: 12px; }
+    .match-row {
+      display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: stretch; gap: 10px;
+      min-height: 67px; padding: 7px; background: var(--wash); border: 1px solid var(--line); border-radius: 9px;
+    }
+    .board[data-direction="reverse"] .match-row { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); }
+    .prompt { align-self: center; padding: 5px 4px; font-weight: 700; font-size: .88rem; }
+    .board[data-direction="reverse"] .prompt { font-weight: 550; }
+    .target, .answer {
+      width: 100%; min-height: 44px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px;
+      background: var(--paper); color: var(--ink); font-size: .84rem; line-height: 1.38; text-align: left;
+    }
+    .target.empty { border: 1px dashed var(--slot); color: var(--muted); }
+    .target:hover, .target.is-over, .board.has-selection .target.empty:hover { border-color: var(--accent); background: var(--accent-wash); color: var(--accent-ink); }
+    .board.has-selection .target.empty { border-color: var(--accent); }
+    .target.filled, .answer { cursor: grab; }
+    .target.filled:active, .answer:active { cursor: grabbing; }
+    .target.filled { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .return-mark { color: var(--muted); font-size: 1rem; line-height: 1; }
+    .target.correct { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+    .target.incorrect { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+    .mark { display: block; font-size: .72rem; font-weight: 700; margin-top: 3px; }
+    .tray, .reference { position: sticky; top: 14px; }
+    .tray .panel-head, .reference .panel-head { align-items: center; }
+    .tray-actions { display: flex; align-items: center; gap: 5px; }
+    .tray-items {
+      display: grid; gap: 8px; padding: 0 11px 12px; overflow: auto; overscroll-behavior: contain;
+      max-height: min(60vh, calc(100vh - 108px));
+    }
+    .answer { display: grid; grid-template-columns: 11px 1fr; align-items: center; gap: 6px; background: var(--wash); }
+    .answer:hover { border-color: var(--slot); }
+    .answer[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-wash); }
+    .grip { color: var(--muted); font-size: 1rem; }
+    .empty-message { padding: 10px 4px; font-size: .84rem; color: var(--muted); }
+    #toggle-tray { display: none; }
+    .reference-content { max-height: calc(100vh - 88px); overflow: auto; padding: 0 12px 12px; }
+    .ref-section { border-top: 1px solid var(--line); padding: 9px 3px; }
+    summary { cursor: pointer; font-size: .86rem; font-weight: 700; }
+    summary::marker { color: var(--accent); }
+    details[open] > summary { margin-bottom: 8px; }
+    .ref-section p, .ref-section li, .ref-section label { font-size: .80rem; color: var(--muted); }
+    .ref-section p + p { margin-top: 8px; }
+    .ref-section ul { margin: 6px 0 8px; padding-left: 19px; }
+    .ref-section h3 { font-size: .86rem; margin: 9px 0 5px; }
+    .ref-section h4 { font-size: .79rem; margin: 9px 0 4px; }
+    .ref-section input { margin-bottom: 6px; font-size: .80rem; }
+    .catalog-group { margin: 7px 0; border: 1px solid var(--line); border-radius: 7px; padding: 7px; }
+    .catalog-entry { padding: 6px 0; border-top: 1px solid var(--line); }
+    .catalog-entry summary { font-size: .78rem; }
+    .issuer-links { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 6px; font-size: .75rem; }
+    .comparison { border-left: 2px solid var(--line); margin-bottom: 9px; padding-left: 7px; }
+    .comparison strong { color: var(--ink); }
+    .trainer-footer { display: flex; gap: 8px; flex-wrap: wrap; padding: 23px 0; color: var(--muted); font-size: .8rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (max-width: 1150px) {
+      .wrap { width: calc(100% - 40px); }
+      .workspace { grid-template-columns: minmax(0, 1.5fr) minmax(218px, 1fr); }
+      .reference { grid-column: 1 / -1; position: static; }
+      .reference-content { max-height: none; }
+    }
+    @media (max-width: 720px) {
+      html { scroll-padding-bottom: calc(var(--dock-height) + 12px); }
+      body { padding-bottom: var(--dock-height); }
+      .wrap { width: calc(100% - 24px); }
+      .sitebar .wrap { min-height: 52px; }
+      .site-options { gap: 8px; }
+      .site-options > * { white-space: nowrap; }
+      .identity { gap: 6px; font-size: .82rem; }
+      .identity img { width: 27px; height: 27px; }
+      .identity .study-label { display: none; }
+      .version { font-size: .71rem; }
+      .hero { padding: 17px 0 13px; }
+      .hero h1 { font-size: clamp(1.5rem, 6.4vw, 2rem); }
+      .hero p { margin-top: 5px; font-size: .88rem; }
+      .config { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; padding: 10px; }
+      .config select { font-size: .86rem; }
+      .direction-field { grid-column: 1 / -1; }
+      #toggle-reference { grid-column: 2; grid-row: 1; min-height: 40px; }
+      .roundbar { align-items: flex-start; flex-direction: column; gap: 7px; padding-top: 10px; }
+      .workspace, .workspace.no-reference { grid-template-columns: minmax(0, 1fr); }
+      .tray {
+        position: fixed; z-index: 2; inset: auto 0 0; border-radius: 12px 12px 0 0;
+        padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -5px 25px rgba(16, 20, 52, .18);
+      }
+      .tray .panel-head { padding: 8px 12px; }
+      .tray-items { max-height: min(19vh, 132px); padding-bottom: 8px; row-gap: 5px; }
+      .tray[data-collapsed="true"] .tray-items { display: none; }
+      #toggle-tray { display: inline-block; }
+      .panel-head { padding-inline: 12px; }
+      .rows { padding: 8px; }
+    }
+    @media (max-width: 385px) {
+      .version { font-size: .70rem; }
+      .direction button { padding-inline: 7px; }
+      .match-row { gap: 6px; }
+      .target { padding-inline: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sitebar">
+    <div class="wrap">
+      <div class="identity"><img id="brand-mark" alt=""><span>CCSP / D320<span class="study-label"> Study Trainer</span></span></div>
+      <div class="site-options">
+        <span class="version">v1.0 · <time datetime="2026-12-09">Dec 9, 2026</time></span>
+        <button class="button" id="theme" type="button">Dark mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <h1>CCSP Authoritative Sources</h1>
+      <p>Match each cloud security reference to what it covers.</p>
+    </div>
+
+    <section class="config" aria-label="Training controls">
+      <div class="mode-field">
+        <label class="field-label" for="mode">Training mode</label>
+        <select id="mode"></select>
+      </div>
+      <div class="direction-field">
+        <span class="field-label" id="direction-label">Match direction</span>
+        <div class="direction" role="group" aria-labelledby="direction-label">
+          <button type="button" data-direction="forward" aria-pressed="true">Term → Description</button>
+          <button type="button" data-direction="reverse" aria-pressed="false">Description → Term</button>
+        </div>
+      </div>
+      <button class="button" id="toggle-reference" type="button" aria-controls="reference" aria-expanded="true">Hide reference</button>
+    </section>
+
+    <div class="roundbar">
+      <div class="round-progress">
+        <strong id="round-label"></strong>
+        <progress id="coverage-bar" aria-label="Items seen this cycle"></progress>
+        <span id="coverage-label"></span>
+      </div>
+      <div class="round-controls" aria-label="Round navigation">
+        <button class="button quiet" id="restart" type="button">Restart cycle</button>
+        <button class="button" id="previous" type="button">Previous</button>
+        <button class="button" id="next" type="button">Next round →</button>
+      </div>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <section class="panel board" id="board" data-direction="forward" aria-labelledby="board-title">
+        <header class="panel-head board-title">
+          <div>
+            <h2 id="board-title" tabindex="-1">Match the pairs</h2>
+            <p class="panel-desc">Drag an answer into a slot, or select an answer and then a slot.</p>
+          </div>
+          <button class="button primary" id="grade" type="button">Grade</button>
+        </header>
+        <div class="score-line">
+          <p id="score" role="status"></p>
+          <button class="button quiet" id="reset" type="button">Reset round</button>
+        </div>
+        <div class="rows" id="rows"></div>
+      </section>
+
+      <section class="panel tray" id="tray" aria-labelledby="tray-title" data-collapsed="false">
+        <header class="panel-head">
+          <div>
+            <h2 id="tray-title">Answer bank</h2>
+            <p class="panel-desc" id="available"></p>
+          </div>
+          <div class="tray-actions">
+            <button class="button" type="button" id="shuffle">Shuffle</button>
+            <button class="button" type="button" id="toggle-tray" aria-expanded="true" aria-controls="answers">Collapse</button>
+          </div>
+        </header>
+        <div class="tray-items" id="answers"></div>
+      </section>
+
+      <aside class="panel reference" id="reference" aria-labelledby="reference-title">
+        <header class="panel-head">
+          <div>
+            <h2 id="reference-title">Cheat sheet</h2>
+            <p class="panel-desc">Look up an item or compare close matches.</p>
+          </div>
+        </header>
+        <div class="reference-content">
+          <details class="ref-section">
+            <summary>Common mix-ups</summary>
+            <div id="comparisons"></div>
+          </details>
+          <details class="ref-section" id="catalog-panel">
+            <summary id="catalog-title">Source catalog</summary>
+            <label for="search" class="field-label">Filter by term or description</label>
+            <input id="search" type="search" placeholder="e.g., 27701 or privacy">
+            <div id="catalog"></div>
+          </details>
+          <details class="ref-section">
+            <summary>Exam scope and sources</summary>
+            <p>Practice content comes from the <cite>CCSP Authoritative Sources Cheat Sheet</cite> (December 2026), with issuer links in the catalog. Each reference row makes one pair, including rows that group related documents. Inline updates and legacy references are study notes.</p>
+            <p>The opening set is a study priority based on the outline and commonly confused concepts. The catalog also contains related cheat-sheet material.</p>
+            <h3>ISC2 CCSP outline · August 1, 2026</h3>
+            <ul>
+              <li><strong>1.1, 1.5, 1.6</strong> · Cloud definitions, provider evaluation, and AI/ML regulatory context.</li>
+              <li><strong>2.3, 2.7, 2.8</strong> · Data protection, retention and deletion, and auditability.</li>
+              <li><strong>3.5</strong> · Continuity and disaster recovery.</li>
+              <li><strong>4.3, 4.7</strong> · Secure development and identity and access management.</li>
+              <li><strong>5.3, 5.4, 5.6</strong> · Operational standards, forensics, and security operations.</li>
+              <li><strong>6.1–6.5</strong> · Legal risks and eDiscovery, privacy, audit and assurance, risk, and cloud contracts.</li>
+            </ul>
+            <p><a href="https://www.isc2.org/certifications/ccsp/ccsp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CCSP exam outline</a></p>
+            <h3>WGU D320</h3>
+            <p>Topical practice for Managing Cloud Security, especially legal and compliance cloud requirements. Lesson and Objective Assessment coverage were not verified against the WGU syllabus.</p>
+          </details>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="trainer-footer">
+      <a href="../index.html">← CCSP / D320 Study Home</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/UGL13RTH4NU/D320_CCSP_Managing_Cloud_Security" target="_blank" rel="noopener noreferrer">↗ Project Repository on GitHub</a>
+    </footer>
+    <div class="visually-hidden" id="announcement" role="status"></div>
+  </main>
+  <script id="source-data" type="application/json">
+[
+  {
+    "id": "iso",
+    "groups": [
+      {
+        "label": "Security, privacy, and management systems",
+        "items": [
+          {"id":"27000","term":"ISO/IEC 27000:2026","description":"Vocabulary and overview for the family of information security management system standards.","note":"Overview and vocabulary. The cheat sheet corrects the CBK’s “27000:2022” entry for certifiable ISMS requirements to 27001:2022.","refs":[{"name":"ISO/IEC 27000:2026","url":"https://www.iso.org/standard/27000"}],"promptTerm":"ISO/IEC 27000"},
+          {"id":"27001","term":"ISO/IEC 27001:2022","description":"Certifiable requirements for an information security management system (ISMS).","note":"ISMS requirements and certification. 27002 explains how to apply controls. 27701 manages privacy. The 2022 edition has a 2024 climate action amendment.","refs":[{"name":"ISO/IEC 27001:2022","url":"https://www.iso.org/standard/27001"},{"name":"2024 climate action amendment","url":"https://www.iso.org/standard/88435.html"}],"promptTerm":"ISO/IEC 27001"},
+          {"id":"27002","term":"ISO/IEC 27002:2022","description":"Guidance for applying general information security controls across organizational, people, physical, and technological themes.","note":"Implementation guidance for general information security controls. The 2022 edition groups controls into four themes.","refs":[{"name":"ISO/IEC 27002:2022","url":"https://www.iso.org/standard/75652.html"}],"promptTerm":"ISO/IEC 27002"},
+          {"id":"27017","term":"ISO/IEC 27017:2026","description":"Cloud-specific information security controls and implementation guidance for providers and customers.","note":"Think cloud controls and shared provider/customer responsibilities. The cheat sheet tracks the 2026 edition.","refs":[{"name":"ISO/IEC 27017:2026","url":"https://www.iso.org/standard/27017"}],"promptTerm":"ISO/IEC 27017"},
+          {"id":"27018","term":"ISO/IEC 27018:2025","description":"Safeguards for personally identifiable information (PII) when a public cloud provider acts as a processor.","note":"Think public cloud + PII + provider acting as processor. 27701 applies to the wider privacy management system.","refs":[{"name":"ISO/IEC 27018:2025","url":"https://www.iso.org/standard/27018"}],"promptTerm":"ISO/IEC 27018"},
+          {"id":"27701","term":"ISO/IEC 27701:2025","description":"Requirements and guidance for a privacy information management system (PIMS).","note":"Think PIMS. The 2025 edition can be implemented as a standalone management system. The 2019 edition extended 27001 and 27002.","refs":[{"name":"ISO/IEC 27701:2025","url":"https://www.iso.org/standard/27701"}],"promptTerm":"ISO/IEC 27701"},
+          {"id":"42001","term":"ISO/IEC 42001:2023","description":"Requirements for a management system that governs AI use and risk throughout the AI lifecycle.","refs":[{"name":"ISO/IEC 42001:2023","url":"https://www.iso.org/standard/42001"}],"promptTerm":"ISO/IEC 42001"},
+          {"id":"20000-1","term":"ISO/IEC 20000-1:2018","description":"Requirements for an IT service management system (SMS).","refs":[{"name":"ISO/IEC 20000-1:2018","url":"https://www.iso.org/standard/70636.html"},{"name":"2024 climate action amendment","url":"https://www.iso.org/standard/88434.html"}],"promptTerm":"ISO/IEC 20000-1"},
+          {"id":"22301","term":"ISO 22301:2019","description":"Requirements for a business continuity management system (BCMS).","refs":[{"name":"ISO 22301:2019","url":"https://www.iso.org/standard/75106.html"},{"name":"2024 climate action amendment","url":"https://www.iso.org/standard/88412.html"}],"promptTerm":"ISO 22301"},
+          {"id":"31000","term":"ISO 31000:2018","description":"Principles, a framework, and a process for managing risk across an organization.","refs":[{"name":"ISO 31000:2018","url":"https://www.iso.org/standard/31000"},{"name":"ISO/DIS 31000","url":"https://www.iso.org/standard/88574.html"}],"promptTerm":"ISO 31000"},
+          {"id":"18788","term":"ISO 18788:2015","description":"Management system requirements for organizations that perform or contract private security operations.","refs":[{"name":"ISO 18788:2015","url":"https://www.iso.org/standard/63380.html"},{"name":"2024 climate action amendment","url":"https://www.iso.org/standard/88403.html"}],"promptTerm":"ISO 18788"}
+        ]
+      },
+      {
+        "label": "Cloud architecture and assurance",
+        "items": [
+          {"id":"22123-1-2","term":"ISO/IEC 22123-1:2023 and -2:2023","description":"Cloud vocabulary and fundamental concepts, including multi-tenancy, across two parts.","note":"Part 1 is vocabulary and Part 2 is concepts. They supersede 17788. Part 3 covers architecture and supersedes 17789.","refs":[{"name":"ISO/IEC 22123-1:2023","url":"https://www.iso.org/standard/82758.html"},{"name":"-2:2023","url":"https://www.iso.org/standard/80351.html"},{"name":"ISO/IEC 17788:2014","url":"https://www.iso.org/standard/60544.html"}],"promptTerm":"ISO/IEC 22123-1 and -2"},
+          {"id":"22123-3","term":"ISO/IEC 22123-3:2023","description":"Cloud reference architecture defining roles and activities in the ISO/IEC cloud computing series.","note":"Look for architecture, cloud roles, and activities. Legacy references may call this ISO/IEC 17789.","refs":[{"name":"ISO/IEC 22123-3:2023","url":"https://www.iso.org/standard/82759.html"},{"name":"ISO/IEC 17789:2014","url":"https://www.iso.org/standard/60545.html"}],"promptTerm":"ISO/IEC 22123-3"},
+          {"id":"11889","term":"ISO/IEC 11889 series","description":"Library defining the Trusted Platform Module (TPM) for hardware-backed trust, key protection, and platform measurements.","refs":[{"name":"ISO/IEC 11889 series","url":"https://www.iso.org/standard/66510.html"}]},
+          {"id":"15408-1","term":"ISO/IEC 15408-1:2026","description":"Common Criteria model for evaluating an IT product against defined security requirements.","note":"The cheat sheet traces the CBK’s 2009 citation through the 2022 edition to the 2026 edition.","refs":[{"name":"ISO/IEC 15408-1:2026","url":"https://www.iso.org/standard/15408-1"}],"promptTerm":"ISO/IEC 15408-1"},
+          {"id":"27036","term":"ISO/IEC 27036 series","description":"Information security in supplier relationships, including ICT supply chains and cloud service suppliers.","note":"Part 1 covers concepts, Part 2 requirements, Part 3 supply chains, and Part 4 cloud suppliers.","refs":[{"name":"ISO/IEC 27036 series","url":"https://www.iso.org/standard/82905.html"},{"name":"Part 2:2022","url":"https://www.iso.org/standard/82060.html"},{"name":"Part 3:2023","url":"https://www.iso.org/standard/82890.html"},{"name":"Part 4:2016","url":"https://www.iso.org/standard/59689.html"}]}
+        ]
+      },
+      {
+        "label": "Incident management, evidence, and discovery",
+        "items": [
+          {"id":"27035","term":"ISO/IEC 27035 series","description":"Guidance for planning, preparing, managing, and coordinating information security incident response.","note":"Part 1 principles and process, Part 2 preparation, Part 3 response operations, and Part 4 coordination.","refs":[{"name":"ISO/IEC 27035 series","url":"https://www.iso.org/standard/78973.html"},{"name":"Part 2","url":"https://www.iso.org/standard/78974.html"},{"name":"Part 3","url":"https://www.iso.org/standard/74033.html"},{"name":"Part 4","url":"https://www.iso.org/standard/80973.html"}]},
+          {"id":"27037","term":"ISO/IEC 27037:2012","description":"Guidelines for identifying, collecting, acquiring, and preserving potential digital evidence.","refs":[{"name":"ISO/IEC 27037:2012","url":"https://www.iso.org/standard/44381.html"}],"promptTerm":"ISO/IEC 27037"},
+          {"id":"27041","term":"ISO/IEC 27041:2015","description":"Guidelines for checking that incident investigation methods are suitable and adequate.","refs":[{"name":"ISO/IEC 27041:2015","url":"https://www.iso.org/standard/44405.html"}],"promptTerm":"ISO/IEC 27041"},
+          {"id":"27042","term":"ISO/IEC 27042:2015","description":"Guidelines for analyzing and interpreting digital evidence with traceable methods.","refs":[{"name":"ISO/IEC 27042:2015","url":"https://www.iso.org/standard/44406.html"}],"promptTerm":"ISO/IEC 27042"},
+          {"id":"27043","term":"ISO/IEC 27043:2015","description":"Principles and processes for running an incident investigation from preparation to closure.","refs":[{"name":"ISO/IEC 27043:2015","url":"https://www.iso.org/standard/44407.html"}],"promptTerm":"ISO/IEC 27043"},
+          {"id":"27050","term":"ISO/IEC 27050 series","description":"Electronic discovery concepts, governance, practice, and technical readiness.","note":"The four parts cover concepts, governance, practice, and technical readiness. Part 4 was published in 2021.","refs":[{"name":"ISO/IEC 27050 series","url":"https://www.iso.org/standard/78647.html"},{"name":"Part 2:2018","url":"https://www.iso.org/standard/66230.html"},{"name":"Part 3:2020","url":"https://www.iso.org/standard/78648.html"},{"name":"Part 4:2021","url":"https://www.iso.org/standard/74034.html"}]}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sp",
+    "groups": [
+      {
+        "label": "Special Publications (SP)",
+        "items": [
+          {"id":"500-292","term":"NIST SP 500-292","description":"U.S. cloud reference architecture with five actors, including the provider, consumer, broker, auditor, and carrier.","refs":[{"name":"SP 500-292","url":"https://www.nist.gov/publications/nist-cloud-computing-reference-architecture"}]},
+          {"id":"500-299","term":"NIST SP 500-299 (discontinued draft)","description":"Discontinued draft that proposed a security extension to the U.S. cloud reference architecture.","note":"NIST discontinued this initial public draft in 2018. The published architecture is SP 500-292.","refs":[{"name":"SP 500-299 (discontinued draft)","url":"https://csrc.nist.gov/pubs/sp/500/299/ipd"}],"promptTerm":"NIST SP 500-299"},
+          {"id":"800-37","term":"NIST SP 800-37 Rev. 2","description":"Risk Management Framework (RMF) steps from Prepare through Monitor, including system authorization.","note":"Prepare → Categorize → Select → Implement → Assess → Authorize → Monitor. 800-53 supplies the control catalog.","refs":[{"name":"SP 800-37 Rev. 2","url":"https://csrc.nist.gov/pubs/sp/800/37/r2/final"}]},
+          {"id":"800-53","term":"NIST SP 800-53 Rev. 5","description":"Catalog of security and privacy controls for information systems and organizations.","note":"Use this for a menu of controls. The cheat sheet links the 2025 Release 5.2.0 update.","refs":[{"name":"SP 800-53 Rev. 5","url":"https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"},{"name":"Release 5.2.0","url":"https://csrc.nist.gov/News/2025/nist-releases-revision-to-sp-800-53-controls"}]},
+          {"id":"800-61","term":"NIST SP 800-61 Rev. 3","description":"Incident response guidance integrated with the functions of the Cybersecurity Framework.","note":"Rev. 3 integrates incident response with CSF 2.0. Older Rev. 2 teaching uses four phases from preparation to post-incident activity.","refs":[{"name":"SP 800-61 Rev. 3","url":"https://csrc.nist.gov/pubs/sp/800/61/r3/final"}]},
+          {"id":"800-63","term":"NIST SP 800-63-4","description":"Digital identity guidance for identity proofing, authentication, and federation.","note":"Current suite is SP 800-63-4. Three areas to recognize are proofing, authentication, and federation.","refs":[{"name":"SP 800-63-4","url":"https://csrc.nist.gov/pubs/sp/800/63/4/final"}]},
+          {"id":"800-88","term":"NIST SP 800-88 Rev. 2","description":"Media sanitization guidance for selecting and validating clear, purge, or destroy methods.","note":"Clear, purge, destroy. The cheat sheet tracks Rev. 2 as the successor to the CBK’s Rev. 1.","refs":[{"name":"SP 800-88 Rev. 2","url":"https://csrc.nist.gov/pubs/sp/800/88/r2/final"}]},
+          {"id":"800-92","term":"NIST SP 800-92","description":"Security log management guidance for collection, storage, and analysis.","refs":[{"name":"SP 800-92","url":"https://csrc.nist.gov/pubs/sp/800/92/final"},{"name":"Rev. 1","url":"https://csrc.nist.gov/pubs/sp/800/92/r1/ipd"}]},
+          {"id":"800-122","term":"NIST SP 800-122","description":"Guidance on protecting the confidentiality of PII based on context and potential harm from disclosure.","refs":[{"name":"SP 800-122","url":"https://csrc.nist.gov/pubs/sp/800/122/final"}]},
+          {"id":"800-125a","term":"NIST SP 800-125A Rev. 1","description":"Security recommendations for server-based hypervisor platforms.","refs":[{"name":"SP 800-125A Rev. 1","url":"https://csrc.nist.gov/pubs/sp/800/125/a/r1/final"}]},
+          {"id":"800-145","term":"NIST SP 800-145","description":"Cloud computing definition with five essential characteristics, three service models, and four deployment models.","note":"Match the definition and characteristics to 800-145. Actor roles point to 500-292. Deployment advice points to 800-146.","refs":[{"name":"SP 800-145","url":"https://csrc.nist.gov/pubs/sp/800/145/final"}]},
+          {"id":"800-146","term":"NIST SP 800-146","description":"Cloud computing synopsis with recommendations about adoption choices, benefits, and risks.","refs":[{"name":"SP 800-146","url":"https://csrc.nist.gov/pubs/sp/800/146/final"}]},
+          {"id":"800-161","term":"NIST SP 800-161 Rev. 1 Update 1","description":"Cybersecurity supply chain risk management practices for systems and organizations.","refs":[{"name":"SP 800-161 Rev. 1 Update 1","url":"https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final"}]},
+          {"id":"800-207","term":"NIST SP 800-207","description":"Architecture that verifies access to resources without implicit trust based on network location.","refs":[{"name":"SP 800-207","url":"https://csrc.nist.gov/pubs/sp/800/207/final"}]},
+          {"id":"800-209","term":"NIST SP 800-209","description":"Storage infrastructure security guidance covering isolation, protection, encryption, and recovery.","refs":[{"name":"SP 800-209","url":"https://csrc.nist.gov/pubs/sp/800/209/final"},{"name":"Rev. 1 draft","url":"https://csrc.nist.gov/pubs/sp/800/209/r1/ipd"}]},
+          {"id":"800-218","term":"NIST SP 800-218 (SSDF 1.1)","description":"Core secure software development practices that can be integrated into an SDLC and communicated to suppliers.","refs":[{"name":"SP 800-218 (SSDF 1.1)","url":"https://csrc.nist.gov/pubs/sp/800/218/final"},{"name":"Rev. 1 / SSDF 1.2","url":"https://csrc.nist.gov/pubs/sp/800/218/r1/ipd"}],"promptTerm":"NIST SP 800-218"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fips",
+    "groups": [
+      {
+        "label": "Federal Information Processing Standards (FIPS)",
+        "items": [
+          {"id":"140-3","term":"FIPS 140-3","description":"Federal security requirements for cryptographic modules.","note":"FIPS 140-3 superseded 140-2. The August 2026 ISC2 outline still cites 140-2 as its example in objective 1.5.","refs":[{"name":"FIPS 140-3","url":"https://csrc.nist.gov/pubs/fips/140-3/final"},{"name":"CMVP transition","url":"https://csrc.nist.gov/projects/cryptographic-module-validation-program"}]},
+          {"id":"180-4","term":"FIPS 180-4","description":"Federal Secure Hash Standard covering SHA-1 and the SHA-2 family.","note":"SHA-1 and SHA-2 belong to FIPS 180-4. SHA-3 belongs to FIPS 202. NIST is transitioning away from SHA-1.","refs":[{"name":"FIPS 180-4","url":"https://csrc.nist.gov/pubs/fips/180-4/upd1/final"},{"name":"FIPS 202","url":"https://csrc.nist.gov/pubs/fips/202/final"},{"name":"revision of FIPS 180-4","url":"https://csrc.nist.gov/News/2023/decision-to-revise-fips-180-4"}]}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nist",
+    "groups": [
+      {
+        "label": "Other NIST references",
+        "items": [
+          {"id":"csf","term":"NIST CSF 2.0","description":"Cybersecurity outcomes organized into Govern, Identify, Protect, Detect, Respond, and Recover.","note":"CSF 2.0 added Govern to the five functions in CSF 1.1.","refs":[{"name":"NIST CSF 2.0","url":"https://www.nist.gov/cyberframework"}]},
+          {"id":"ai-rmf","term":"NIST AI RMF 1.0","description":"Voluntary AI risk management guidance organized into Govern, Map, Measure, and Manage.","refs":[{"name":"NIST AI RMF 1.0","url":"https://www.nist.gov/itl/ai-risk-management-framework"},{"name":"AI RMF roadmap","url":"https://airc.nist.gov/airmf-resources/roadmap/"}]},
+          {"id":"8006","term":"NISTIR 8006","description":"Report identifying cloud forensic challenges such as limited evidence access, provenance, and multi-tenancy.","note":"This report identifies the challenges. Companion SP 800-201 provides a reference architecture for forensic readiness.","refs":[{"name":"NISTIR 8006","url":"https://csrc.nist.gov/pubs/ir/8006/final"},{"name":"SP 800-201","url":"https://csrc.nist.gov/pubs/sp/800/201/final"}]}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "us",
+    "groups": [
+      {
+        "label": "Federal laws, rules, and programs",
+        "items": [
+          {"id":"hipaa","term":"HIPAA","description":"U.S. healthcare privacy law with rules protecting health information and safeguarding electronic PHI.","note":"Health Insurance Portability and Accountability Act. Privacy Rule cues point to PHI. Security Rule cues point to electronic PHI.","refs":[{"name":"HIPAA","url":"https://www.hhs.gov/hipaa/for-professionals/index.html"},{"name":"Privacy Rule update","url":"https://www.hhs.gov/hipaa/for-professionals/privacy/2026-privacy-final-rule/index.html"},{"name":"Security Rule overhaul","url":"https://www.hhs.gov/hipaa/for-professionals/security/index.html"}]},
+          {"id":"hitech","term":"HITECH Act","description":"U.S. law that strengthened healthcare privacy enforcement, extended duties to business associates, and added breach notification.","note":"Health Information Technology for Economic and Clinical Health Act. Remember business associate duties and breach notification.","refs":[{"name":"HITECH Act","url":"https://www.hhs.gov/hipaa/for-professionals/breach-notification/laws-regulations/final-rule-update/hitech/index.html"}]},
+          {"id":"glba","term":"GLBA","description":"U.S. law protecting customer financial information through privacy and safeguards obligations.","refs":[{"name":"GLBA","url":"https://www.ftc.gov/business-guidance/privacy-security/gramm-leach-bliley-act"},{"name":"Safeguards Rule","url":"https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know"}],"note":"Gramm-Leach-Bliley Act. The financial institution safeguards and privacy obligations concern customer information."},
+          {"id":"sox","term":"Sarbanes-Oxley Act (SOX)","description":"U.S. law requiring public-company financial reporting controls and officer certifications.","refs":[{"name":"Sarbanes-Oxley Act (SOX)","url":"https://www.sec.gov/rules-regulations/staff-guidance/compliance-disclosure-interpretations/division-corporation-finance-sarbanes-oxley-act-2002-frequently-asked-questions"}]},
+          {"id":"ferpa","term":"FERPA","description":"U.S. law giving eligible students and parents rights over education records and limiting disclosure.","refs":[{"name":"FERPA","url":"https://studentprivacy.ed.gov/ferpa"}],"note":"Family Educational Rights and Privacy Act. Think education records."},
+          {"id":"ecpa-sca","term":"ECPA and SCA","description":"U.S. electronic communications privacy laws with provisions on access to and disclosure of stored communications.","refs":[{"name":"ECPA and SCA","url":"https://uscode.house.gov/us/usc/t18/partI-chapter121.html"}],"note":"Electronic Communications Privacy Act. Title II is the Stored Communications Act."},
+          {"id":"cloud-act","term":"CLOUD Act","description":"U.S. law addressing lawful demands for provider-controlled data regardless of storage location and enabling bilateral agreements.","refs":[{"name":"CLOUD Act","url":"https://www.justice.gov/criminal-oia/cloud-act-resources"}],"note":"Clarifying Lawful Overseas Use of Data Act. Control over the data matters even when storage is overseas."},
+          {"id":"fisma","term":"FISMA","description":"U.S. law requiring federal agencies to establish and maintain information security programs.","note":"Federal Information Security Modernization Act. Think agency security program. FedRAMP is the federal cloud assessment program.","refs":[{"name":"FISMA","url":"https://www.congress.gov/113/plaws/publ283/PLAW-113publ283.pdf"}]},
+          {"id":"fedramp","term":"FedRAMP","description":"U.S. federal cloud program for standardized security assessment and continuous monitoring of cloud services.","note":"Federal Risk and Authorization Management Program. Use issuer guidance for program transitions and dates.","refs":[{"name":"FedRAMP","url":"https://www.fedramp.gov/2026/"},{"name":"official timeline","url":"https://www.fedramp.gov/2026/timeline/"}]},
+          {"id":"itar","term":"ITAR","description":"U.S. State Department controls on exports of defense articles, technical data, and defense services.","refs":[{"name":"ITAR","url":"https://www.ecfr.gov/current/title-22/chapter-I/subchapter-M"}],"note":"International Traffic in Arms Regulations. The State Department administers these controls."},
+          {"id":"ear","term":"EAR","description":"U.S. Commerce Department controls on exports, reexports, and transfers, including dual-use items.","refs":[{"name":"EAR","url":"https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C"}],"note":"Export Administration Regulations. The Commerce Department administers these controls."},
+          {"id":"frcp-fre","term":"FRCP and FRE","description":"U.S. federal court rules covering civil discovery and evidence admissibility or authentication.","refs":[{"name":"FRCP and FRE","url":"https://www.uscourts.gov/forms-rules/current-rules-practice-procedure"}],"note":"Federal Rules of Civil Procedure cover discovery. Federal Rules of Evidence cover admissibility and authentication."}
+        ]
+      },
+      {
+        "label": "State laws and regulations",
+        "items": [
+          {"id":"ccpa","term":"California CCPA","description":"California consumer rights over personal data, including access, correction, deletion, and opting out of sale or sharing.","note":"California Consumer Privacy Act, amended by the California Privacy Rights Act (CPRA).","refs":[{"name":"California CCPA","url":"https://cppa.ca.gov/regulations/"},{"name":"2026 rules","url":"https://cppa.ca.gov/regulations/ccpa_updates.html"}]},
+          {"id":"shield","term":"New York SHIELD Act","description":"New York requirements for reasonable safeguards and breach notice for residents’ private information.","refs":[{"name":"New York SHIELD Act","url":"https://ag.ny.gov/resources/organizations/data-breach-reporting/shield-act"},{"name":"GBL § 899-aa","url":"https://www.nysenate.gov/legislation/laws/GBS/899-AA"}]},
+          {"id":"ny-dfs","term":"New York 23 NYCRR 500","description":"New York financial regulator’s requirements for cybersecurity programs, third-party risk, and reporting at covered financial entities.","refs":[{"name":"New York 23 NYCRR 500","url":"https://www.dfs.ny.gov/industry_guidance/cybersecurity"}],"note":"New York Codes, Rules and Regulations, title 23, part 500. The New York Department of Financial Services administers the rule."},
+          {"id":"ueta","term":"Washington UETA","description":"Washington law recognizing electronic records and signatures and allowing agencies to decide whether to accept them.","refs":[{"name":"Washington UETA","url":"https://app.leg.wa.gov/RCW/default.aspx?cite=1.80&full=true"}],"note":"Uniform Electronic Transactions Act. Washington’s version recognizes electronic signatures and records."}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "international",
+    "groups": [
+      {
+        "label": "Australia",
+        "items": [
+          {"id":"apps","term":"Privacy Act 1988 and APPs","description":"Australian personal-information rules, including accountability for overseas disclosure under Principle 8.","note":"Australian Privacy Principles. APP 8 covers cross-border disclosure.","refs":[{"name":"Privacy Act 1988 and APPs","url":"https://www.oaic.gov.au/privacy/australian-privacy-principles"},{"name":"automated decision-making disclosure","url":"https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making"}]}
+        ]
+      },
+      {
+        "label": "Canada",
+        "items": [
+          {"id":"pipeda","term":"PIPEDA","description":"Canadian federal privacy law governing personal information in commercial activities.","note":"Personal Information Protection and Electronic Documents Act. PIPEDA is federal. BC PIPA is provincial.","refs":[{"name":"PIPEDA","url":"https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"}]},
+          {"id":"bc-pipa","term":"British Columbia PIPA","description":"British Columbia’s provincial law governing personal information in private-sector organizations.","note":"Personal Information Protection Act. Its jurisdiction is British Columbia.","refs":[{"name":"British Columbia PIPA","url":"https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/00_03063_01"}]}
+        ]
+      },
+      {
+        "label": "Council of Europe",
+        "items": [
+          {"id":"echr","term":"ECHR, Article 8","description":"Human rights provision protecting private and family life, home, and correspondence under a Council of Europe treaty.","note":"European Convention on Human Rights. Article 8 is a qualified right to respect for private and family life, home, and correspondence.","refs":[{"name":"ECHR, Article 8","url":"https://www.echr.coe.int/documents/d/echr/convention_eng"}]}
+        ]
+      },
+      {
+        "label": "European Union and EEA",
+        "items": [
+          {"id":"gdpr","term":"GDPR","description":"EU regulation setting data-subject rights, controller and processor duties, and cross-border transfer rules.","note":"General Data Protection Regulation. Transfer mechanisms such as adequacy, SCCs, and BCRs sit within the wider law.","refs":[{"name":"GDPR","url":"https://eur-lex.europa.eu/eli/reg/2016/679/oj"},{"name":"Regulation (EU) 2025/2518","url":"https://eur-lex.europa.eu/eli/reg/2025/2518/oj/eng"}]},
+          {"id":"directive","term":"Data Protection Directive 95/46/EC","description":"Former EU personal-data directive replaced by a directly applicable privacy regulation in 2018.","refs":[{"name":"Data Protection Directive 95/46/EC","url":"https://eur-lex.europa.eu/eli/dir/1995/46/oj"}]},
+          {"id":"ai-act","term":"EU AI Act","description":"EU law prohibiting certain AI uses and regulating high-risk systems and general-purpose AI.","refs":[{"name":"EU AI Act","url":"https://eur-lex.europa.eu/eli/reg/2024/1689/oj"}]},
+          {"id":"adequacy","term":"GDPR adequacy decisions","description":"European Commission findings that a destination or scheme offers adequate protection for eligible personal data transfers.","refs":[{"name":"GDPR adequacy decisions","url":"https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/rules-international-data-transfers_en"}]},
+          {"id":"sccs","term":"SCCs","description":"European Commission-approved contract clauses that can provide safeguards for international transfers.","note":"Standard Contractual Clauses. The clue is approved language in a contract.","refs":[{"name":"SCCs","url":"https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en"}]},
+          {"id":"bcrs","term":"BCRs","description":"Internal group rules approved as safeguards for international transfers within a corporate group.","note":"Binding Corporate Rules. The clue is an approved set of rules within a group.","refs":[{"name":"BCRs","url":"https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/binding-corporate-rules-bcr_en"}]},
+          {"id":"dpf","term":"EU-U.S. Data Privacy Framework","description":"EU adequacy arrangement for transfers to participating U.S. organizations.","note":"Covers eligible participating U.S. organizations. Privacy Shield and Safe Harbor are historical predecessors.","refs":[{"name":"EU-U.S. Data Privacy Framework","url":"https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/eu-us-data-transfers_en"}]},
+          {"id":"enisa-risk","term":"ENISA Cloud Computing Risk Assessment","description":"EU cybersecurity agency publication assessing cloud computing risks, benefits, and mitigations.","refs":[{"name":"ENISA Cloud Computing Risk Assessment","url":"https://www.enisa.europa.eu/publications/cloud-computing-risk-assessment"}],"note":"ENISA is the European Union Agency for Cybersecurity."},
+          {"id":"eucs","term":"EUCS","description":"Candidate EU cybersecurity certification scheme for cloud services.","note":"European Cybersecurity Certification Scheme for Cloud Services. The source identifies it as a candidate scheme.","refs":[{"name":"EUCS","url":"https://www.enisa.europa.eu/working-with-us/ad-hoc-working-groups-calls/ad-hoc-working-group-on-cloud-services"}]}
+        ]
+      },
+      {
+        "label": "Germany",
+        "items": [
+          {"id":"bdsg","term":"BDSG","description":"German federal data protection law supplementing EU privacy requirements, including for employment data.","refs":[{"name":"BDSG","url":"https://www.gesetze-im-internet.de/bdsg_2018/"}],"note":"Bundesdatenschutzgesetz. Germany’s Federal Data Protection Act supplements GDPR."}
+        ]
+      },
+      {
+        "label": "India",
+        "items": [
+          {"id":"dpdp","term":"DPDP Act and Rules","description":"Indian law and implementing rules setting duties for data fiduciaries and rights for data principals.","refs":[{"name":"DPDP Act and Rules","url":"https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa"}],"note":"Digital Personal Data Protection Act 2023 and its implementing rules."}
+        ]
+      },
+      {
+        "label": "Cross-border frameworks",
+        "items": [
+          {"id":"apec","term":"APEC Privacy Framework","description":"Asia-Pacific regional principles that protect personal information while supporting information flows.","refs":[{"name":"APEC Privacy Framework","url":"https://www.apec.org/Publications/2017/08/APEC-Privacy-Framework-%282015%29"},{"name":"Global CBPR Forum","url":"https://www.globalcbpr.org/the-global-cbpr-and-global-prp-system-are-now-live/"}],"note":"Asia-Pacific Economic Cooperation. The Global CBPR System is a related development."},
+          {"id":"oecd","term":"OECD Privacy Guidelines","description":"International economic cooperation guidelines on privacy, including purpose limits, safeguards, and transborder accountability.","refs":[{"name":"OECD Privacy Guidelines","url":"https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0188"}],"note":"Organisation for Economic Co-operation and Development. These guidelines address international flows of personal data."},
+          {"id":"wassenaar","term":"Wassenaar Arrangement","description":"Multilateral arrangement coordinating national export controls on conventional arms and dual-use technology.","refs":[{"name":"Wassenaar Arrangement","url":"https://www.wassenaar.org/about-us/"}]}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "assurance",
+    "groups": [
+      {
+        "label": "Payment data and independent assurance",
+        "items": [
+          {"id":"pci","term":"PCI DSS v4.0.1","description":"Payment industry requirements protecting cardholder data, enforced through payment brands and acquirers.","note":"Payment Card Industry Data Security Standard. The cheat sheet lists v4.0.1 as the successor to v4.0.","refs":[{"name":"PCI DSS v4.0.1","url":"https://www.pcisecuritystandards.org/standards/pci-dss/"},{"name":"v4.0.1","url":"https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1"}]},
+          {"id":"soc1","term":"SOC 1 (AICPA)","description":"Service organization assurance focused on controls relevant to customers’ internal control over financial reporting.","note":"Think customer financial reporting. ISAE 3402 has a similar scope.","refs":[{"name":"SOC 1 (AICPA)","url":"https://www.aicpa-cima.com/cpe-learning/publication/reporting-on-an-examination-of-controls-at-a-service-organization-relevant-to-user-entities-internal-control-over-financial-reporting-soc-1-guide"}]},
+          {"id":"soc2","term":"SOC 2 (AICPA)","description":"Detailed service organization assurance against applicable Trust Services Criteria.","note":"Think detailed Trust Services Criteria report. Type 1 and Type 2 describe the timing and nature of the testing.","refs":[{"name":"SOC 2 (AICPA)","url":"https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2"}]},
+          {"id":"soc3","term":"SOC 3 (AICPA)","description":"General-use service organization report on applicable Trust Services Criteria, with limited detail about the controls and testing.","note":"Think general-use, abbreviated Trust Services Criteria report.","refs":[{"name":"SOC 3 (AICPA)","url":"https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-3"}]},
+          {"id":"soc-types","term":"SOC Type 1 and Type 2","description":"Two report scopes distinguish control design as of a date from design and operating effectiveness over a period.","refs":[{"name":"SOC Type 1 and Type 2","url":"https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services"}]},
+          {"id":"ssae","term":"AICPA attestation standards","description":"U.S. attestation standards that govern engagements, including AT-C 320 for service controls relevant to financial reporting.","refs":[{"name":"AICPA attestation standards","url":"https://www.aicpa-cima.com/resources/download/aicpa-ssaes-currently-effective"}],"note":"Statements on Standards for Attestation Engagements. AT-C 320 applies to SOC 1 engagements. The cheat sheet connects legacy SSAE 16 and SSAE 18 references to current codification."},
+          {"id":"isae","term":"ISAE 3402 (IAASB)","description":"International assurance standard for service organization controls relevant to customers’ financial reporting.","note":"The cheat sheet corrects the CBK comparison. ISAE 3402 and SOC 1 both address controls relevant to user entities’ financial reporting.","refs":[{"name":"ISAE 3402 (IAASB)","url":"https://www.iaasb.org/publications/staff-overview-international-standard-assurance-engagements-isae-3402-assurance-reports-controls"}]},
+          {"id":"csa-star","term":"CSA STAR and CCM v4.1","description":"Cloud assurance program with self-assessment and third-party assessment levels supported by a cloud controls matrix.","note":"Security, Trust, Assurance, and Risk program and Cloud Controls Matrix. Level 1 is self-assessment. Level 2 uses independent assessment.","refs":[{"name":"CSA STAR and CCM v4.1","url":"https://cloudsecurityalliance.org/star/about-star"},{"name":"CCM and CAIQ v4.1","url":"https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1"},{"name":"STAR transition timeline","url":"https://cloudsecurityalliance.org/blog/2026/02/19/ccm-v4-1-transition-timeline"}]},
+          {"id":"hitrust","term":"HITRUST CSF","description":"Assessment and certification framework harmonizing security and privacy requirements from multiple sources.","refs":[{"name":"HITRUST CSF","url":"https://hitrustalliance.net/hitrust-csf"},{"name":"CSF v11.8.0","url":"https://hitrustalliance.net/advisories/haa-2026-002-csf-version-11.8.0-release"}],"note":"The HITRUST framework maps requirements into assessable controls and supports certification."}
+        ]
+      },
+      {
+        "label": "Cloud agreements and contractual controls",
+        "items": [
+          {"id":"msa","term":"MSA, SOW, and SLA","description":"Cloud agreement terms covering the overall relationship, scope and deliverables, and measurable service commitments.","note":"Master service agreement = umbrella terms. Statement of work = scope and deliverables. Service-level agreement = measurable commitments and remedies."},
+          {"id":"baa","term":"BAA and processor terms","description":"Contract provisions requiring health-data safeguards or setting a processor’s instructions, safeguards, and subprocessor obligations.","note":"Business associate agreement handles HIPAA duties. GDPR Article 28 sets processor contract requirements.","refs":[{"name":"BAA and processor terms","url":"https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html"}]},
+          {"id":"clauses","term":"Audit, retention, and exit clauses","description":"Cloud contract terms governing evidence access, legal holds, and data return or verified deletion at termination."},
+          {"id":"csa-guidance","term":"CSA Security Guidance v5","description":"Industry guidance for cloud security governance, legal and compliance issues, and operations.","note":"The cheat sheet links CSA’s current v5 and its earlier v4 Domain 3 treatment of legal topics, contracts, and eDiscovery.","refs":[{"name":"CSA Security Guidance v5","url":"https://cloudsecurityalliance.org/artifacts/security-guidance-v5"},{"name":"v4 Domain 3","url":"https://cloudsecurityalliance.org/artifacts/csa-security-guidance-domain-3-legal-issues-contracts-and-electronic-discovery"}]}
+        ]
+      },
+      {
+        "label": "Related frameworks",
+        "items": [
+          {"id":"pmf","term":"AICPA Privacy Management Framework","description":"AICPA framework for designing and operating a privacy program, developed as an update to GAPP.","note":"Privacy Management Framework updates the Generally Accepted Privacy Principles (GAPP) terminology still named in ISC2 objective 6.2.","refs":[{"name":"AICPA Privacy Management Framework","url":"https://www.aicpa-cima.com/resources/download/privacy-management-framework"}]},
+          {"id":"edrm","term":"EDRM 2.0","description":"Model for managing electronically stored information through eDiscovery, including collection, review, production, and disposition.","note":"Electronic Discovery Reference Model 2.0 groups work under data acquisition and adds disposition.","refs":[{"name":"EDRM 2.0","url":"https://edrm.net/edrm-model/current/"}]},
+          {"id":"cobit","term":"COBIT 7","description":"ISACA framework for governance and management of enterprise IT.","refs":[{"name":"COBIT 7","url":"https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-updated-cobit-7-with-enhanced-assessment-model-and-modern-digital-platform"}],"note":"Originally Control Objectives for Information and Related Technologies. Think enterprise IT governance and management."},
+          {"id":"coso","term":"COSO Internal Control","description":"Integrated internal control framework for operations, reporting, and compliance objectives.","refs":[{"name":"COSO Internal Control","url":"https://www.coso.org/guidance-on-ic/pages/default.aspx"}],"note":"Committee of Sponsoring Organizations of the Treadway Commission. Think integrated internal control."},
+          {"id":"cis","term":"CIS Controls v8.1","description":"Prioritized cybersecurity safeguards that organizations can put into practice.","refs":[{"name":"CIS Controls v8.1","url":"https://www.cisecurity.org/controls/cis-controls-list"},{"name":"v8.1","url":"https://www.cisecurity.org/about-us/media/press-release/center-for-internet-security-releases-cis-controls-v8-1-with-new-governance-recommendations"}],"note":"Center for Internet Security. Think prioritized safeguards."},
+          {"id":"scf","term":"Secure Controls Framework 2026.4","description":"Security and privacy control catalog mapping controls to multiple compliance regimes.","refs":[{"name":"Secure Controls Framework 2026.4","url":"https://securecontrolsframework.com/errata"}]}
+        ]
+      }
+    ]
+  }
+]
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const banks = JSON.parse($("source-data").textContent);
+  const allItems = banks.flatMap((bank) => bank.groups.flatMap((group) => group.items));
+  const itemsById = new Map(allItems.map((item) => [item.id, item]));
+  const bankLabels = {
+    iso: "ISO/IEC standards",
+    sp: "NIST Special Publications",
+    fips: "NIST FIPS",
+    nist: "Other NIST references",
+    us: "U.S. laws, rules, and programs",
+    international: "Other jurisdictions",
+    assurance: "Contracts and assurance",
+  };
+
+  // Keep close alternatives together in the opening mode.
+  const priorityRounds = [
+    ["27001", "27002", "27017", "27018", "27701"],
+    ["800-145", "800-37", "800-53", "800-88", "140-3"],
+    ["gdpr", "hipaa", "hitech", "pci", "soc1", "soc2"],
+  ];
+
+  const modes = [
+    { id: "priority", label: "High-priority recall", ids: priorityRounds.flat() },
+    { id: "all", label: "Full list", ids: allItems.map((item) => item.id) },
+    ...banks.map((bank) => ({
+      id: bank.id,
+      label: bankLabels[bank.id],
+      ids: bank.groups.flatMap((group) => group.items.map((item) => item.id)),
+    })),
+  ];
+
+  const comparisons = [
+    {
+      modes: ["priority", "iso"],
+      title: "ISO security and privacy",
+      cues: [
+        ["27001", "Requirements for an information security management system (ISMS)."],
+        ["27002", "Guidance on implementing general information security controls."],
+        ["27017", "Cloud security controls for providers and customers."],
+        ["27018", "Public cloud provider acting as a PII processor."],
+        ["27701", "Requirements and guidance for a privacy information management system (PIMS)."],
+      ],
+    },
+    {
+      modes: ["iso", "assurance"],
+      title: "Incidents and evidence",
+      cues: [
+        ["27035", "Manage and coordinate incident response."],
+        ["27037", "Identify, collect, acquire, and preserve potential evidence."],
+        ["27041", "Check that the investigation method is fit for purpose."],
+        ["27042", "Analyze and interpret the evidence."],
+        ["27043", "Run the investigation from preparation through closure."],
+        ["27050 / EDRM", "Electronic discovery. The ISO series covers governance and practice, and EDRM maps the work."],
+      ],
+    },
+    {
+      modes: ["priority", "sp", "nist"],
+      title: "Cloud and risk references",
+      cues: [
+        ["SP 800-145", "Cloud definition, characteristics, and models."],
+        ["SP 500-292", "Reference architecture and the five cloud actors."],
+        ["SP 800-146", "Cloud adoption considerations and recommendations."],
+        ["SP 800-37", "Risk process to select, assess, authorize, and monitor."],
+        ["SP 800-53", "Catalog of security and privacy controls."],
+        ["CSF 2.0", "Cybersecurity outcomes in six functions."],
+        ["AI RMF", "AI-specific risk in four functions."],
+      ],
+    },
+    {
+      modes: ["priority", "fips"],
+      title: "Cryptography standards",
+      cues: [
+        ["FIPS 140-3", "Security requirements for a cryptographic module."],
+        ["FIPS 180-4", "Secure Hash Standard for SHA-1 and SHA-2."],
+        ["FIPS 202", "SHA-3. Listed as a related reference in the cheat sheet."],
+      ],
+    },
+    {
+      modes: ["priority", "us"],
+      title: "U.S. healthcare and federal cloud",
+      cues: [
+        ["HIPAA", "Privacy for PHI and security for electronic PHI."],
+        ["HITECH", "Enforcement, business associate duties, and breach notice."],
+        ["FISMA", "Federal agency information security program."],
+        ["FedRAMP", "Standardized assessment and continuous monitoring for federal cloud services."],
+      ],
+    },
+    {
+      modes: ["international"],
+      title: "Personal data transfers",
+      cues: [
+        ["Adequacy", "European Commission recognizes adequate protection for eligible transfers."],
+        ["SCCs", "Approved contractual safeguards."],
+        ["BCRs", "Approved transfer rules within a corporate group."],
+        ["EU–U.S. Data Privacy Framework", "Adequacy arrangement covering participating U.S. organizations."],
+      ],
+    },
+    {
+      modes: ["priority", "assurance"],
+      title: "Assurance and reporting",
+      cues: [
+        ["SOC 1 / ISAE 3402", "Controls relevant to user entities’ financial reporting."],
+        ["SOC 2", "Detailed report on applicable Trust Services Criteria."],
+        ["SOC 3", "General-use report with fewer details."],
+        ["Type 1 / Type 2", "Design at a date / design and operating effectiveness over a period."],
+        ["PCI DSS", "Payment card data security requirements."],
+      ],
+    },
+    {
+      modes: ["assurance"],
+      title: "Cloud contracts",
+      cues: [
+        ["MSA", "Umbrella terms for the relationship."],
+        ["SOW", "Work, scope, and deliverables."],
+        ["SLA", "Measurable service commitments and remedies."],
+        ["BAA / processor terms", "HIPAA business associate duties / GDPR Article 28 processor obligations."],
+      ],
+    },
+  ];
+
+  const modeSelect = $("mode");
+  const directionControl = document.querySelector(".direction");
+  const boardElement = $("board");
+  const rows = $("rows");
+  const answers = $("answers");
+  const tray = $("tray");
+  const modeCycles = new Map();
+  let mode = modes[0];
+  let direction = "forward";
+  let selected = null;
+  let dragged = null;
+
+  function shuffle(values) {
+    const result = [...values];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function answerOrder(ids) {
+    const order = shuffle(ids);
+    if (order.length > 1 && order.every((id, index) => id === ids[index])) {
+      order.push(order.shift());
+    }
+    return order;
+  }
+
+  function makeRounds() {
+    if (mode.id === "priority") return priorityRounds.map(shuffle);
+    const ids = shuffle(mode.ids);
+    const roundCount = Math.ceil(ids.length / 6);
+    return Array.from({ length: roundCount }, (_, index) =>
+      ids.slice(Math.floor(index * ids.length / roundCount), Math.floor((index + 1) * ids.length / roundCount))
+    );
+  }
+
+  function cycle() {
+    if (!modeCycles.has(mode.id)) {
+      modeCycles.set(mode.id, {
+        rounds: makeRounds().map((ids) => ({ ids, boards: new Map() })),
+        index: 0,
+        seen: 0,
+      });
+    }
+    return modeCycles.get(mode.id);
+  }
+
+  function current() {
+    const session = cycle();
+    const round = session.rounds[session.index];
+    if (!round.boards.has(direction)) {
+      round.boards.set(direction, {
+        pool: answerOrder(round.ids),
+        placements: new Map(),
+        marks: new Map(),
+        graded: false,
+        dirty: false,
+      });
+    }
+    return { ...round, state: round.boards.get(direction) };
+  }
+
+  function escape(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    })[character]);
+  }
+
+  function textFor(id, type) {
+    const item = itemsById.get(id);
+    return type === "term" ? item.promptTerm || item.term : item.description;
+  }
+
+  function renderScore(state, total) {
+    const placed = state.placements.size;
+    const correct = [...state.marks.values()].filter(Boolean).length;
+    const incorrect = placed - correct;
+    const empty = total - placed;
+    const score = $("score");
+    score.dataset.complete = String(state.graded && !state.dirty && correct === total);
+    if (state.graded && !state.dirty) {
+      score.textContent = `${correct} of ${total} correct${incorrect ? ` · ${incorrect} to review` : ""}${empty ? ` · ${empty} empty` : ""}`;
+    } else {
+      score.textContent = `${placed} of ${total} placed${state.dirty ? " · Re-score to update" : ""}`;
+    }
+    $("grade").textContent = state.graded ? "Re-score" : "Grade";
+  }
+
+  function renderBoard() {
+    const { ids, state } = current();
+    const forward = direction === "forward";
+    const answerType = forward ? "description" : "term";
+    boardElement.dataset.direction = direction;
+    boardElement.classList.toggle("has-selection", Boolean(selected));
+
+    rows.innerHTML = ids.map((id) => {
+      const prompt = escape(textFor(id, forward ? "term" : "description"));
+      const answerId = state.placements.get(id);
+      const slot = escape(id);
+      if (!answerId) {
+        return `<div class="match-row">
+          <div class="prompt" id="prompt-${slot}">${prompt}</div>
+          <button type="button" class="target empty" data-slot="${slot}" aria-describedby="prompt-${slot}">
+            + Place ${answerType}
+          </button>
+        </div>`;
+      }
+      const value = escape(textFor(answerId, answerType));
+      const mark = state.marks.get(id);
+      const status = mark === true ? "Correct" : mark === false ? "Try again" : "";
+      return `<div class="match-row">
+        <div class="prompt" id="prompt-${slot}">${prompt}</div>
+        <button type="button" class="target filled ${mark === true ? "correct" : mark === false ? "incorrect" : ""}"
+          data-slot="${slot}" data-chip="${escape(answerId)}" draggable="true" aria-describedby="prompt-${slot}"
+          title="Return this answer to the bank, or drag it to another slot">
+          <span>${value}${status ? `<span class="mark">${status}</span>` : ""}</span>
+          <span class="return-mark" aria-hidden="true">×</span>
+        </button>
+      </div>`;
+    }).join("");
+
+    const placed = new Set(state.placements.values());
+    const unplaced = state.pool.filter((id) => !placed.has(id));
+    const scrollTop = answers.scrollTop;
+    answers.innerHTML = unplaced.length ? unplaced.map((id) => `
+      <button type="button" class="answer" draggable="true" data-chip="${escape(id)}" aria-pressed="${id === selected}">
+        <span class="grip" aria-hidden="true">⠿</span><span>${escape(textFor(id, answerType))}</span>
+      </button>`).join("") : '<p class="empty-message">All answers are on the board.</p>';
+    answers.scrollTop = scrollTop;
+    $("available").textContent = `${unplaced.length} available`;
+    $("shuffle").disabled = unplaced.length < 2;
+    renderScore(state, ids.length);
+  }
+
+  function announce(message) {
+    $("announcement").textContent = message;
+  }
+
+  function renderRound() {
+    const session = cycle();
+    session.seen = Math.max(session.index, session.seen);
+    const seen = session.rounds.slice(0, session.seen + 1).reduce((count, round) => count + round.ids.length, 0);
+    const last = session.index === session.rounds.length - 1;
+    $("round-label").textContent = `Round ${session.index + 1} of ${session.rounds.length}`;
+    $("coverage-label").textContent = `${seen} of ${mode.ids.length} seen this cycle`;
+    $("coverage-bar").max = mode.ids.length;
+    $("coverage-bar").value = seen;
+    $("previous").disabled = session.index === 0;
+    $("next").textContent = last ? "New cycle ↻" : "Next round →";
+    $("next").title = last ? "Start a fresh cycle and clear this mode’s round history" : "Show the next set of pairs";
+    selected = null;
+    renderBoard();
+    answers.scrollTop = 0;
+  }
+
+  function renderComparisons() {
+    const relevant = comparisons.filter((group) => mode.id === "all" || group.modes.includes(mode.id));
+    $("comparisons").innerHTML = relevant.map((group) => `
+      <h3>${escape(group.title)}</h3>
+      ${group.cues.map(([term, cue]) => `<p class="comparison"><strong>${escape(term)}</strong><br>${escape(cue)}</p>`).join("")}
+    `).join("");
+  }
+
+  function renderCatalog() {
+    const query = $("search").value.trim().toLowerCase();
+    function renderEntry(item) {
+      const links = item.refs?.map((link, index) => {
+        const label = index === 0 && link.name === item.term ? "Issuer source" : link.name;
+        return `<a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
+      }).join("");
+      return `<details class="catalog-entry">
+        <summary>${escape(item.term)}</summary>
+        <p>${escape(item.description)}</p>
+        ${item.note ? `<p>${escape(item.note)}</p>` : ""}
+        ${links ? `<div class="issuer-links">${links}</div>` : ""}
+      </details>`;
+    }
+    const catalog = banks.map((bank) => {
+      const groups = bank.groups.map((group) => {
+        const filtered = group.items.filter((item) => {
+          const linkNames = (item.refs || []).map((link) => link.name);
+          return [item.term, item.description, item.note, ...linkNames]
+            .some((value) => value?.toLowerCase().includes(query));
+        });
+        return filtered.length ? `<h4>${escape(group.label)}</h4>${filtered.map(renderEntry).join("")}` : "";
+      }).join("");
+      return groups ? `<details class="catalog-group"${query ? " open" : ""}>
+        <summary>${escape(bankLabels[bank.id])}</summary>${groups}
+      </details>` : "";
+    }).join("");
+    $("catalog").innerHTML = catalog || '<p>No sources match that search.</p>';
+  }
+
+  function selectAnswer(id) {
+    selected = selected === id ? null : id;
+    // Keep focus and scroll position while choosing a destination.
+    for (const button of answers.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.chip === selected));
+    }
+    boardElement.classList.toggle("has-selection", Boolean(selected));
+    announce(selected ? "Answer selected. Choose a matching slot." : "Selection cleared.");
+  }
+
+  function refocusSlot(slot) {
+    rows.querySelector(`[data-slot="${slot}"]`)?.focus({ preventScroll: true });
+  }
+
+  function place(id, slot, focus) {
+    const { ids, state } = current();
+    if (!ids.includes(id) || !ids.includes(slot)) return;
+    if (state.placements.get(slot) === id) return;
+    for (const [otherSlot, answer] of state.placements) {
+      if (answer === id) {
+        state.placements.delete(otherSlot);
+        state.marks.delete(otherSlot);
+        break;
+      }
+    }
+    const replaced = state.placements.has(slot);
+    state.placements.set(slot, id);
+    state.marks.delete(slot);
+    state.dirty = state.graded;
+    selected = null;
+    renderBoard();
+    if (focus) refocusSlot(slot);
+    announce(replaced ? "Answer placed. The previous answer returned to the bank." : "Answer placed.");
+  }
+
+  function returnAnswer(slot, focus) {
+    const { state } = current();
+    if (!state.placements.delete(slot)) return;
+    state.marks.delete(slot);
+    state.dirty = state.graded;
+    selected = null;
+    renderBoard();
+    if (focus) refocusSlot(slot);
+    announce("Answer returned to the bank.");
+  }
+
+  function restartCycle() {
+    modeCycles.delete(mode.id);
+    renderRound();
+    announce(`${mode.label}. New coverage cycle started.`);
+  }
+
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    $("theme").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  }
+
+  modeSelect.innerHTML = modes.map((option) =>
+    `<option value="${option.id}">${escape(option.label)} (${option.ids.length})</option>`
+  ).join("");
+
+  modeSelect.addEventListener("change", () => {
+    mode = modes.find((option) => option.id === modeSelect.value);
+    renderRound();
+    renderComparisons();
+    announce(`${mode.label}. ${$("round-label").textContent}.`);
+  });
+
+  directionControl.addEventListener("click", (event) => {
+    const requested = event.target.closest("button")?.dataset.direction;
+    if (!requested || requested === direction) return;
+    direction = requested;
+    for (const button of directionControl.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.direction === direction));
+    }
+    renderRound();
+    announce(direction === "forward" ? "Match descriptions to terms." : "Match terms to descriptions.");
+  });
+
+  $("previous").addEventListener("click", () => {
+    cycle().index--;
+    renderRound();
+    announce($("round-label").textContent);
+  });
+
+  $("next").addEventListener("click", () => {
+    const session = cycle();
+    if (session.index === session.rounds.length - 1) {
+      restartCycle();
+      return;
+    }
+    session.index++;
+    renderRound();
+    announce($("round-label").textContent);
+  });
+
+  $("restart").title = "Clear this mode’s round history in both directions and start a new cycle";
+  $("restart").addEventListener("click", restartCycle);
+
+  $("reset").addEventListener("click", () => {
+    const { state } = current();
+    state.placements.clear();
+    state.marks.clear();
+    state.graded = false;
+    state.dirty = false;
+    selected = null;
+    renderBoard();
+    announce("Round reset.");
+  });
+
+  $("shuffle").addEventListener("click", () => {
+    const { state } = current();
+    const placed = new Set(state.placements.values());
+    const shuffled = answerOrder(state.pool.filter((id) => !placed.has(id)));
+    let next = 0;
+    state.pool = state.pool.map((id) => placed.has(id) ? id : shuffled[next++]);
+    renderBoard();
+    announce("Available answers shuffled.");
+  });
+
+  $("grade").addEventListener("click", () => {
+    const { state } = current();
+    state.marks = new Map([...state.placements].map(([slot, id]) => [slot, slot === id]));
+    state.graded = true;
+    state.dirty = false;
+    renderBoard();
+  });
+
+  answers.addEventListener("click", (event) => {
+    const answer = event.target.closest("[data-chip]");
+    if (answer) selectAnswer(answer.dataset.chip);
+  });
+
+  rows.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-slot]");
+    if (!target) return;
+    const slot = target.dataset.slot;
+    if (selected) place(selected, slot, true);
+    else if (target.dataset.chip) returnAnswer(slot, true);
+    else announce("Choose an answer from the bank first.");
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && selected) selectAnswer(selected);
+  });
+
+  const dragType = "application/x-ccsp-answer";
+
+  function clearDrag() {
+    dragged = null;
+    for (const target of rows.querySelectorAll(".is-over")) target.classList.remove("is-over");
+  }
+
+  document.addEventListener("dragstart", (event) => {
+    const chip = event.target.closest("[data-chip]");
+    if (!chip || !event.dataTransfer) return;
+    dragged = chip.dataset.chip;
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData(dragType, dragged);
+  });
+  document.addEventListener("dragend", clearDrag);
+
+  rows.addEventListener("dragover", (event) => {
+    const target = event.target.closest("[data-slot]");
+    if (!dragged || !target || !event.dataTransfer.types.includes(dragType)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    target.classList.add("is-over");
+  });
+
+  rows.addEventListener("dragleave", (event) => {
+    const target = event.target.closest("[data-slot]");
+    if (target && !target.contains(event.relatedTarget)) target.classList.remove("is-over");
+  });
+
+  rows.addEventListener("drop", (event) => {
+    const target = event.target.closest("[data-slot]");
+    if (!dragged || !target || event.dataTransfer.getData(dragType) !== dragged) return;
+    event.preventDefault();
+    const id = dragged;
+    clearDrag();
+    place(id, target.dataset.slot, false);
+  });
+
+  tray.addEventListener("dragover", (event) => {
+    if (!dragged || !event.dataTransfer.types.includes(dragType)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+  });
+
+  tray.addEventListener("drop", (event) => {
+    if (!dragged || event.dataTransfer.getData(dragType) !== dragged) return;
+    event.preventDefault();
+    const { state } = current();
+    const origin = [...state.placements].find(([, id]) => id === dragged);
+    clearDrag();
+    if (origin) returnAnswer(origin[0], false);
+  });
+
+  $("toggle-reference").addEventListener("click", () => {
+    const hidden = !$("reference").hidden;
+    $("reference").hidden = hidden;
+    $("workspace").classList.toggle("no-reference", hidden);
+    $("toggle-reference").textContent = hidden ? "Show reference" : "Hide reference";
+    $("toggle-reference").setAttribute("aria-expanded", String(!hidden));
+  });
+
+  $("toggle-tray").addEventListener("click", () => {
+    const collapsed = tray.dataset.collapsed !== "true";
+    tray.dataset.collapsed = String(collapsed);
+    $("toggle-tray").setAttribute("aria-expanded", String(!collapsed));
+    $("toggle-tray").textContent = collapsed ? "Expand" : "Collapse";
+  });
+
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--dock-height", `${Math.ceil(tray.getBoundingClientRect().height)}px`);
+  }).observe(tray);
+
+  $("catalog-title").textContent = `Source catalog (${allItems.length})`;
+  $("catalog-panel").addEventListener("toggle", () => {
+    if ($("catalog-panel").open && !$("catalog").childElementCount) renderCatalog();
+  });
+  $("search").addEventListener("input", renderCatalog);
+
+  $("brand-mark").src = document.querySelector('link[rel="icon"]').href;
+  let preferredTheme = "light";
+  try {
+    preferredTheme = localStorage.getItem("ccsp-authoritative-sources-theme") === "dark" ? "dark" : "light";
+  } catch {
+    // A file browser can disable local storage.
+  }
+  setTheme(preferredTheme);
+  $("theme").addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(theme);
+    try {
+      localStorage.setItem("ccsp-authoritative-sources-theme", theme);
+    } catch {
+      // The toggle still works for this session.
+    }
+  });
+
+  renderRound();
+  renderComparisons();
+})();
+  </script>
+</body>
+</html>
